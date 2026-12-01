@@ -15,6 +15,10 @@ Respond to the user in Chinese. Keep canonical project rules and new asset paths
 - Preserve blog frontmatter and existing cover fields. Keep WeChat manuscripts suitable for copying into the editor; ordinary Markdown external links must not be described as guaranteed clickable there. Use numbered references with full URLs when providing references for manual WeChat copying.
 - Preserve the current draft/publication state unless the user requests a change. Read [docs/PROJECT_GUIDELINES.md](docs/PROJECT_GUIDELINES.md) for content, taxonomy, stable URLs, theme maintenance, and build conventions.
 
+## Writing skills
+
+Before drafting, reviewing, polishing, or adapting an article or its title, read [docs/WRITING_SKILLS.md](docs/WRITING_SKILLS.md) and load the skill files selected for that task. Canonical project skills live in `.agents/skills/`. For conflicting prose-style guidance, the project [stop-slop skill](.agents/skills/stop-slop/SKILL.md) takes precedence; preserve factual accuracy and executable syntax. Read the project file explicitly if a global skill shares its name.
+
 ## Required image workflow
 
 For image creation, upload, replacement, or link insertion in **either blog or WeChat manuscripts**, read and follow [docs/IMAGE_PUBLISHING.md](docs/IMAGE_PUBLISHING.md) before acting. This is the complete cross-repository workflow, including authorization, credentials, validation, article updates, and completion criteria.

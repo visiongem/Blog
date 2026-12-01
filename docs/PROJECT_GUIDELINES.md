@@ -2,7 +2,7 @@
 
 ## Authority and scope
 
-AGENTS.md is the shared entry point. This document governs blog content and maintenance; IMAGE_PUBLISHING.md governs cross-repository image work. BlogImages owns asset naming and preservation rules. Tool-specific instruction files link to these sources instead of maintaining copies. Keep canonical rules in English and the contributor README in Chinese.
+AGENTS.md is the shared entry point. This document governs blog content and maintenance; IMAGE_PUBLISHING.md governs cross-repository image work. BlogImages owns asset naming and preservation rules. Tool-specific instruction files link to these sources instead of maintaining copies. WRITING_SKILLS.md owns writing-task routing into `.agents/skills/`; the project stop-slop skill resolves prose-style conflicts. Keep canonical rules in English and the contributor README in Chinese.
 
 Inspect current tracked configuration for facts: `hugo.toml`, `archetypes/default.md`, `.github/workflows/deploy.yml`, and the PaperMod gitlink. Do not describe empty directories or dependency versions as permanent rules.
 

@@ -1,12 +1,13 @@
 ---
 name: market-research
 description: Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. Use when the user wants market sizing, competitor comparisons, fund research, technology scans, or research that informs business decisions.
-origin: ECC
 ---
 
 # Market Research
 
-Produce research that supports decisions, not research theater.
+Use this skill for market, competitor, vendor, and industry research. Ordinary technical article fact-checking belongs to `../article-writing/SKILL.md` and does not require this business-research format.
+
+Read AGENTS.md for project scope. For prose output, follow `../stop-slop/SKILL.md` when style guidance conflicts. Use primary sources where available; distinguish facts, estimates, and inference. This research task does not authorize outreach or publishing.
 
 ## When to Activate
 

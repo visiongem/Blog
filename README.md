@@ -15,10 +15,12 @@
 | `hugo.toml` | 网站配置 |
 | `layouts/` | 项目维护的主题兼容覆盖 |
 | `scripts/check_site.py` | 构建产物与站内链接检查 |
+| `.agents/skills/` | 跨工具共用的写作技能，按任务读取 |
+| `docs/WRITING_SKILLS.md` | 技能选择和风格冲突处理规则 |
 | `docs/PROJECT_GUIDELINES.md` | 内容、分类、兼容性与验证规范 |
 | `docs/IMAGE_PUBLISHING.md` | 图床上传、验证与文章回填流程 |
 
-AI 从 [AGENTS.md](AGENTS.md) 开始；Claude、Cursor 和 Copilot 的入口均指向同一套规则。
+AI 从 [AGENTS.md](AGENTS.md) 开始；Claude、Gemini CLI、Cursor 和 Copilot 的入口均指向同一套规则。写文章前按 [技能路由](docs/WRITING_SKILLS.md) 选择技能，风格冲突以项目里的 `stop-slop` 为准。迁移后应检查客户端技能列表；目录存在不等于已经调用。
 
 ## 本地运行
 

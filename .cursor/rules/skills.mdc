@@ -1,0 +1,6 @@
+---
+description: Shared project rules and task-specific writing skill routing
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md`. For article drafting, review, language polishing, title editing, or platform adaptation, read `docs/WRITING_SKILLS.md` and load the selected `.agents/skills/<name>/SKILL.md` files. The project stop-slop skill takes precedence over conflicting prose-style guidance. Keep skill content in its canonical folder rather than duplicating it here.
