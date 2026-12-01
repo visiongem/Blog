@@ -5,7 +5,7 @@ lastmod: 2026-10-25T00:00:00+08:00
 draft: true
 description: "比较系统 Terminal、iTerm2、Ghostty 和 Warp 的使用区别，介绍安装方法、基础操作与适合的场景。"
 tags: ["macOS", "终端", "iTerm2", "Ghostty", "Warp", "开发工具"]
-categories: ["工具指南"]
+categories: ["工具"]
 ---
 
 Mac 自带 Terminal，为什么还有人安装 iTerm2、Ghostty 或 Warp？

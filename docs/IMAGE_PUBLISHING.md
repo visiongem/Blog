@@ -16,7 +16,7 @@ Image-upload authorization does not include publishing the blog, pushing unrelat
 - Image naming and preservation rules: `PROJECT_GUIDELINES.md` in BlogImages.
 - Image inventory: `IMAGE_INDEX.md` in BlogImages.
 
-Locate a BlogImages checkout through its Git remote, not a fixed machine-specific path. A sibling `../BlogImages` checkout may exist. If absent, read the rules from the remote repository using an available authenticated tool or create a local checkout. Before remote writes, read its current `AGENTS.md`, `PROJECT_GUIDELINES.md`, and `IMAGE_INDEX.md`; reconcile a stale local rules copy with the remote version without discarding local work. The files under `docs/blogimages/` are reference copies; the current BlogImages rules take precedence. If the current rules cannot be accessed, finish local preparation and report the limitation before uploading. Report an access limitation rather than guessing that an upload succeeded.
+Locate a BlogImages checkout through its Git remote, not a fixed machine-specific path. A sibling `../BlogImages` checkout may exist. If absent, read the rules from the remote repository using an available authenticated tool or create a local checkout. Before remote writes, read its current `AGENTS.md`, `PROJECT_GUIDELINES.md`, and `IMAGE_INDEX.md`; reconcile a stale local rules copy with the remote version without discarding local work. The source links under `docs/blogimages/` locate the authoritative rules; do not maintain duplicate rule copies in Blog. If the current rules cannot be accessed, finish local preparation and report the limitation before uploading. Report an access limitation rather than guessing that an upload succeeded.
 
 ## Workflow
 

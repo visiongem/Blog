@@ -1,46 +1,11 @@
-# BlogImages
+# 图床规范入口
 
-Public image assets for blog articles and cross-platform publishing, uploaded through PicGo or other repository workflows.
+图床规范只在 [visiongem/BlogImages](https://github.com/visiongem/BlogImages) 维护。博客不再保存规则副本，避免两边内容不一致。
 
-## Project conventions
+- [中文说明](https://github.com/visiongem/BlogImages/blob/master/README.zh-CN.md)
+- [AI 入口](https://github.com/visiongem/BlogImages/blob/master/AGENTS.md)
+- [命名与目录规范](https://github.com/visiongem/BlogImages/blob/master/PROJECT_GUIDELINES.md)
+- [图片索引](https://github.com/visiongem/BlogImages/blob/master/IMAGE_INDEX.md)
+- [PicGo 上传说明](https://github.com/visiongem/BlogImages/blob/master/PICGO_WORKFLOW.md)
 
-Read [PROJECT_GUIDELINES.md](PROJECT_GUIDELINES.md) before adding, revising, indexing, or organizing images. Existing image paths and files are preserved for compatibility with published links.
-
-New article images use `posts/YYYY/MM/article-slug/image-name.ext`. Dates reflect first archival in Asia/Shanghai time. Shared assets use `shared/<purpose>/`.
-
-```text
-posts/2026/12/screenshot-verification/cover.png
-posts/2026/12/screenshot-verification/verification-flow.png
-shared/branding/logo-v1.png
-```
-
-Directory and asset names use lowercase English words separated by hyphens. Article titles may change; published asset paths remain stable.
-
-For the upload procedure and configuration pitfalls, read [PICGO_WORKFLOW.md](PICGO_WORKFLOW.md).
-
-## PicGo configuration
-
-| Setting | Value |
-| --- | --- |
-| Repository | visiongem/BlogImages |
-| Branch | master |
-| Custom domain | https://cdn.jsdelivr.net/gh/visiongem/BlogImages@master |
-| Upload path | posts/YYYY/MM/article-slug/ |
-
-Replace `YYYY`, `MM`, and `article-slug` with actual values before upload. The path above describes the convention; it is not a PicGo template expression. Check the resolved destination before uploading.
-
-## Public image URLs
-
-```text
-https://cdn.jsdelivr.net/gh/visiongem/BlogImages@master/posts/2026/12/screenshot-verification/cover.png
-```
-
-This is a naming example, not a published asset. Preserve existing links to legacy directories. New documentation does not authorize moving or deleting their images.
-
-## Asset index
-
-Use [IMAGE_INDEX.md](IMAGE_INDEX.md) to find article assets and record new uploads. Legacy assets can be indexed progressively without changing their paths.
-
-## AI-assisted uploads
-
-[AGENTS.md](AGENTS.md) is the assistant entry point. Claude, Cursor, and Copilot entry files reference the same rules. For article tasks, the associated Blog repository contains `docs/IMAGE_PUBLISHING.md`, which covers upload verification and inserting URLs into the intended article. Assistants that do not automatically load project instructions must be explicitly directed to AGENTS.md. Documentation provides instructions; it does not install an uploader or grant credential access.
+上传前读取该仓库的当前规则。文章回填和完成条件由本项目的 [图片发布流程](../IMAGE_PUBLISHING.md) 规定。

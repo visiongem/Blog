@@ -33,6 +33,11 @@ enableEmoji = true
 
 # 菜单
 [[menus.main]]
+  name = '专题'
+  url = '/topics/'
+  weight = 5
+
+[[menus.main]]
   name = '归档'
   url = '/archives/'
   weight = 10

@@ -13,7 +13,7 @@ Respond to the user in Chinese. Keep canonical project rules and new asset paths
 - When both versions exist, identify the pair by content and article identity, not only by matching filenames. Synchronize the requested shared changes while preserving each platform's formatting.
 - Write beginner-friendly Chinese with concrete explanations. Verify technical claims against primary sources when reviewing accuracy; distinguish examples from actual events and facts from assumptions.
 - Preserve blog frontmatter and existing cover fields. Keep WeChat manuscripts suitable for copying into the editor; ordinary Markdown external links must not be described as guaranteed clickable there. Use numbered references with full URLs when providing references for manual WeChat copying.
-- Preserve the current draft/publication state unless the user requests a change. Read [CLAUDE.md](CLAUDE.md) for Hugo structure, frontmatter, stable article URLs, and build conventions.
+- Preserve the current draft/publication state unless the user requests a change. Read [docs/PROJECT_GUIDELINES.md](docs/PROJECT_GUIDELINES.md) for content, taxonomy, stable URLs, theme maintenance, and build conventions.
 
 ## Required image workflow
 
@@ -21,7 +21,7 @@ For image creation, upload, replacement, or link insertion in **either blog or W
 
 - Publish article images to `visiongem/BlogImages`, branch `master`. Adding an image to this Blog checkout alone does not upload it to the image host.
 - Before uploading, read the target BlogImages repository's `AGENTS.md`, `PROJECT_GUIDELINES.md`, and `IMAGE_INDEX.md`. Its current rules govern image naming, archival directories, revisions, and legacy URL protection. Read its `PICGO_WORKFLOW.md` as well if using PicGo.
-- Locate the image repository by its Git remote. Reference copies in `docs/blogimages/` are for consultation; the current image repository rules are authoritative. If they cannot be accessed, complete local preparation and report the limitation before remote writes.
+- Locate the image repository by its Git remote. The current image repository rules are authoritative; this Blog repository keeps a source link, not duplicate rule files. If they cannot be accessed, complete local preparation and report the limitation before remote writes.
 - Use an existing article asset directory when present. New directories follow `posts/YYYY/MM/article-slug/`; keep existing public image paths and bytes unchanged. Apply the detailed naming and revision rules from BlogImages.
 - PicGo is optional. An authorized Git or API upload is equally valid. Upload only the intended publication-ready assets and associated index changes.
 - Complete the work through verified public image URLs, insertion into the intended manuscript and any existing corresponding version, and an updated image index. Report pending verification or unsynced changes explicitly.

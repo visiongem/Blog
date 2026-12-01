@@ -4,15 +4,16 @@ on:
   push:
     branches:
       - master
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "pages-${{ github.event_name }}-${{ github.ref }}"
   cancel-in-progress: false
 
 jobs:
@@ -30,15 +31,37 @@ jobs:
           hugo-version: '0.162.1'
           extended: true
 
-      - name: Build
-        run: hugo --minify
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build and validate production
+        run: |
+          hugo --minify --destination public
+          python3 scripts/preserve_feeds.py public
+          python3 scripts/check_site.py public
+
+      - name: Build and validate drafts
+        run: |
+          hugo -D --destination "$RUNNER_TEMP/blog-drafts"
+          python3 scripts/preserve_feeds.py "$RUNNER_TEMP/blog-drafts"
+          python3 scripts/check_site.py "$RUNNER_TEMP/blog-drafts"
 
       - name: Upload artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-deployment
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

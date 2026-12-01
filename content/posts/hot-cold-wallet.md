@@ -2,7 +2,7 @@
 title: "聊聊热钱包和冷钱包：私钥到底安不安全？"
 date: 2026-06-16T14:00:00+08:00
 draft: false
-categories: ["Blockchain"]
+categories: ["区块链"]
 tags: ["区块链", "钱包", "安全", "私钥"]
 ---
 

@@ -2,7 +2,7 @@
 title: "MPC 钱包到底是什么？把私钥「拆开」就不怕丢了？"
 date: 2026-06-18T14:00:00+08:00
 draft: false
-categories: ["Blockchain"]
+categories: ["区块链"]
 tags: ["区块链", "钱包", "安全", "MPC", "多方计算"]
 ---
 
