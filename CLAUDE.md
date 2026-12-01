@@ -71,7 +71,9 @@ Gotchas:
 
 ## Images
 
-Images are hosted externally via jsDelivr CDN + GitHub (not stored in this repo). The URL pattern is:
+For image creation, upload, replacement, or insertion into articles, follow [docs/IMAGE_PUBLISHING.md](docs/IMAGE_PUBLISHING.md). The workflow includes authorized uploads, public URL verification, and updating the intended article. Local working images may exist in this repo; published images use the dedicated BlogImages repository.
+
+The public URL pattern is:
 
 ```
 https://cdn.jsdelivr.net/gh/visiongem/BlogImages@master/<path>

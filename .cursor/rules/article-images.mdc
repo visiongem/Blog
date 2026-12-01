@@ -1,0 +1,6 @@
+---
+description: Shared workflow for article images and BlogImages uploads
+alwaysApply: true
+---
+
+When creating, uploading, replacing, or inserting article images, read and follow `docs/IMAGE_PUBLISHING.md`. Preserve existing public image URLs. Complete authorized work through verified image URLs and updates to the intended article.
