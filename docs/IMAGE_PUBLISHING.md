@@ -10,13 +10,13 @@ Image-upload authorization does not include publishing the blog, pushing unrelat
 
 ## Sources of truth
 
-- Article source: `content/posts/<article-slug>.md` in the Blog repository.
+- Manuscript home: this Blog repository for every publishing destination. Blog articles live in `content/posts/`; WeChat manuscripts live in `wechat/`, including existing subdirectories. An article may have one or both versions. Use the intended existing manuscript; do not require a blog counterpart for a WeChat-only article.
 - Image repository: `https://github.com/visiongem/BlogImages`, branch `master`.
 - Public URL base: `https://cdn.jsdelivr.net/gh/visiongem/BlogImages@master`.
 - Image naming and preservation rules: `PROJECT_GUIDELINES.md` in BlogImages.
 - Image inventory: `IMAGE_INDEX.md` in BlogImages.
 
-Locate a BlogImages checkout through its Git remote, not a fixed machine-specific path. A sibling `../BlogImages` checkout may exist. If absent, read the rules from the remote repository using an available authenticated tool or create a local checkout. The files under `docs/blogimages/` are reference copies; the current BlogImages rules take precedence. Report an access limitation rather than guessing that an upload succeeded.
+Locate a BlogImages checkout through its Git remote, not a fixed machine-specific path. A sibling `../BlogImages` checkout may exist. If absent, read the rules from the remote repository using an available authenticated tool or create a local checkout. Before remote writes, read its current `AGENTS.md`, `PROJECT_GUIDELINES.md`, and `IMAGE_INDEX.md`; reconcile a stale local rules copy with the remote version without discarding local work. The files under `docs/blogimages/` are reference copies; the current BlogImages rules take precedence. If the current rules cannot be accessed, finish local preparation and report the limitation before uploading. Report an access limitation rather than guessing that an upload succeeded.
 
 ## Workflow
 
@@ -28,9 +28,9 @@ Locate a BlogImages checkout through its Git remote, not a fixed machine-specifi
 6. Load credentials from an existing authorized local configuration or credential store without printing them. Never put tokens in Markdown, committed configuration, logs, URLs shown to the user, or shell arguments. If access is missing, finish local preparation and explain the specific setup needed. Do not ask the user to paste a token into chat.
 7. Verify each uploaded asset exists at the intended remote path and that its public URL returns the intended decodable image, not an error page. Where practical compare dimensions and a content hash to the local asset. A constructed URL or an upload success message alone is insufficient. If CDN verification fails, retain the asset and report the pending verification; do not claim the article is ready.
 8. Insert verified URLs at the intended positions with meaningful alt text in the article's language. Update an existing frontmatter cover reference when applicable. Keep canonical BlogImages URLs in the source article; platform exports may substitute platform-hosted copies separately.
-9. If a matching `wechat/<article-slug>.md` version already exists, update the corresponding image references there too, preserving its platform formatting and user edits. Do not create a duplicate prose version solely to upload an image. The future single-source export pipeline is not assumed to exist.
+9. Look for an existing corresponding version in `content/posts/` or `wechat/` (including subdirectories), whichever destination the task started from. Confirm the pairing by content and article identity; filenames can differ. Update corresponding image references in that version too, preserving platform formatting and user edits. If the pairing is uncertain, update only the confirmed target and report the ambiguity. Do not create a duplicate prose version solely to upload an image. The future single-source export pipeline is not assumed to exist.
 10. Record the exact article association, directory, and filenames in BlogImages/IMAGE_INDEX.md. If uploading through a tool without a local commit workflow, save the index update locally and explicitly report any unsynced index changes. Never include unrelated documentation changes in an image upload.
-11. Inspect the diff: only intended article references and index entries change; legacy assets remain intact. Run a Hugo draft build after article changes using a temporary output directory. Report uploaded images, updated articles, validation results, and anything still pending. Do not claim that remote files, public URLs, or WeChat drafts were verified without checking them.
+11. Inspect the diff: only intended article references and index entries change; legacy assets remain intact. Run a Hugo draft build after changes to Hugo article content using a temporary output directory. For WeChat-only changes, check image references and copy-ready formatting directly; Hugo does not validate these manuscripts. Report uploaded images, updated articles, validation results, and anything still pending. Do not claim that remote files, public URLs, or WeChat drafts were verified without checking them.
 
 ## Completion
 
