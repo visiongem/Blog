@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { getAllPosts, getTags, type TaxonomyItem } from '../../../lib/posts';
+import { SITE, withBase } from '../../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const tags = getTags(posts);
+  return tags.map((item) => ({
+    params: { tag: item.slug },
+    props: {
+      item,
+      totalPages: Math.max(1, Math.ceil(item.posts.length / SITE.pageSize)),
+    },
+  }));
+}
+
+interface Props {
+  item: TaxonomyItem;
+  totalPages: number;
+}
+
+const { item, totalPages } = Astro.props;
+---
+
+<BaseLayout title={`标签：#${item.name}`} canonicalPath={`/tags/${item.slug}/`}>
+  <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Tag</p>
+        <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          #{item.name}
+        </h1>
+        <p class="mt-1.5 text-sm text-[var(--text-secondary)]">共 {item.count} 篇文章</p>
+      </div>
+      <a
+        href={withBase(`/tags/${item.slug}/index.xml`)}
+        class="tech-card inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--accent)]"
+      >
+        RSS 订阅
+      </a>
+    </div>
+
+    <div class="space-y-4">
+      {item.posts.slice(0, SITE.pageSize).map((post) => (
+        <PostCard post={post} />
+      ))}
+    </div>
+
+    <Pagination
+      currentPage={1}
+      totalPages={totalPages}
+      basePath={`/tags/${item.slug}/`}
+    />
+  </section>
+</BaseLayout>

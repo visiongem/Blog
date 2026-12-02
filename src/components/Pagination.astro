@@ -1,0 +1,51 @@
+---
+import { withBase } from '../site.config';
+
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  basePath: string; // e.g. '/' or '/posts/' or '/categories/android/'
+}
+
+const { currentPage, totalPages, basePath } = Astro.props;
+
+function pageHref(page: number): string {
+  const clean = basePath === '/' ? '' : basePath.replace(/\/$/, '');
+  if (page <= 1) return withBase(clean ? `${clean}/` : '/');
+  return withBase(`${clean}/page/${page}/`);
+}
+---
+
+{totalPages > 1 && (
+  <nav class="mt-10 flex items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6" aria-label="分页导航">
+    {currentPage > 1 ? (
+      <a
+        href={pageHref(currentPage - 1)}
+        class="tech-card inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-[var(--text-primary)]"
+      >
+        ← 上一页
+      </a>
+    ) : (
+      <span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-sm text-[var(--text-muted)] opacity-50">
+        ← 上一页
+      </span>
+    )}
+
+    <span class="font-mono text-xs text-[var(--text-muted)]">
+      Page {currentPage} / {totalPages}
+    </span>
+
+    {currentPage < totalPages ? (
+      <a
+        href={pageHref(currentPage + 1)}
+        class="tech-card inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-[var(--text-primary)]"
+      >
+        下一页 →
+      </a>
+    ) : (
+      <span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-sm text-[var(--text-muted)] opacity-50">
+        下一页 →
+      </span>
+    )}
+  </nav>
+)}

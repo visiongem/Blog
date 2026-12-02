@@ -12,13 +12,15 @@ cleanup() {
 }
 trap cleanup EXIT
 
+export ASTRO_TELEMETRY_DISABLED=1
+
 echo "==> [1/3] Production build & checks"
-hugo --minify --destination "$PROD_DIR"
+ASTRO_OUT_DIR="$PROD_DIR" npm run build
 python3 scripts/preserve_feeds.py "$PROD_DIR"
 python3 scripts/check_site.py "$PROD_DIR"
 
 echo "==> [2/3] Draft build & checks"
-hugo -D --destination "$DRAFT_DIR"
+INCLUDE_DRAFTS=true ASTRO_OUT_DIR="$DRAFT_DIR" npm run build
 python3 scripts/preserve_feeds.py "$DRAFT_DIR"
 python3 scripts/check_site.py "$DRAFT_DIR"
 

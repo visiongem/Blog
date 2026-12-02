@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getAllPosts, getCategories } from '../../lib/posts';
+import { SITE, withBase } from '../../site.config';
+
+const posts = await getAllPosts();
+const categories = getCategories(posts);
+const totalPages = Math.max(1, Math.ceil(posts.length / SITE.pageSize));
+const pagePosts = posts.slice(0, SITE.pageSize);
+---
+
+<BaseLayout title="全部文章" canonicalPath="/posts/">
+  <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
+    <div class="mb-6 border-b border-[var(--border-subtle)] pb-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Posts</p>
+          <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            全部文章
+          </h1>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">
+            共收录 {posts.length} 篇文章，可按大领域分类筛选，或前往
+            <a href={withBase('/archives/')} class="text-[var(--accent)] hover:underline">时间轴归档</a>
+            /
+            <a href={withBase('/tags/')} class="text-[var(--accent)] hover:underline">标签云</a>。
+          </p>
+        </div>
+        <a
+          href={withBase('/posts/index.xml')}
+          class="tech-card rounded-xl px-3.5 py-2 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--accent)]"
+        >
+          RSS 订阅
+        </a>
+      </div>
+
+      <!-- Domain Category Filter Bar -->
+      <div class="mt-5 flex flex-wrap items-center gap-2" aria-label="大领域分类筛选">
+        <a
+          href={withBase('/posts/')}
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-sky-500/12 px-3 py-1.5 text-xs font-semibold text-[var(--accent)]"
+        >
+          <span>全部</span>
+          <span class="font-mono text-[11px] opacity-80">{posts.length}</span>
+        </a>
+        {categories.map((cat) => (
+          <a
+            href={withBase(`/categories/${cat.slug}/`)}
+            class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            <span>{cat.name}</span>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">{cat.count}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      {pagePosts.map((post) => (
+        <PostCard post={post} />
+      ))}
+    </div>
+
+    <Pagination currentPage={1} totalPages={totalPages} basePath="/posts/" />
+  </section>
+</BaseLayout>

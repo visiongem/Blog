@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts } from '../../lib/posts';
+import { SITE, withBase } from '../../site.config';
+
+const posts = await getAllPosts();
+---
+
+<BaseLayout title="关于" canonicalPath="/about/">
+  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
+    <div class="tech-card rounded-2xl p-7 sm:p-10">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">About Me</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        关于 {SITE.author}
+      </h1>
+
+      <div class="prose prose-tech mt-6">
+        <p>
+          Android / Kotlin 开发者，热爱清晰、克制的工程实践，偶尔写写技术文章。
+        </p>
+        <p>
+          这个博客目前收录了 <strong>{posts.length}</strong> 篇技术与思考笔记，主要聚焦三个方向：
+        </p>
+        <ul>
+          <li><strong>Android / Kotlin</strong>：协程、Compose、性能调优、架构演进与面试复盘。</li>
+          <li><strong>区块链 / DeFi</strong>：自托管钱包原理、转账网络与安全机制的通俗科普。</li>
+          <li><strong>AI 工程实践</strong>：Agent 规则设计、代码审查工作流与个人效率系统。</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 grid gap-3 sm:grid-cols-3">
+        <a
+          href={SITE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tech-card rounded-xl p-4"
+        >
+          <p class="font-mono text-xs text-[var(--text-muted)]">GitHub</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">@visiongem ↗</p>
+        </a>
+
+        <button
+          type="button"
+          data-open-wechat
+          class="tech-card rounded-xl p-4 text-left cursor-pointer"
+        >
+          <p class="font-mono text-xs text-[var(--text-muted)]">微信公众号</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">{SITE.wechat.name}</p>
+        </button>
+
+        <a href={withBase('/index.xml')} class="tech-card rounded-xl p-4">
+          <p class="font-mono text-xs text-[var(--text-muted)]">RSS Feed</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">订阅更新 →</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PostCard from '../../../../components/PostCard.astro';
+import Pagination from '../../../../components/Pagination.astro';
+import RedirectPage from '../../../../components/RedirectPage.astro';
+import { getAllPosts, getTags, type TaxonomyItem } from '../../../../lib/posts';
+import { SITE, withBase } from '../../../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const tags = getTags(posts);
+  const paths: Array<{
+    params: { tag: string; page: string };
+    props:
+      | { isRedirect: true; redirectTo: string }
+      | { isRedirect: false; item: TaxonomyItem; page: number; totalPages: number };
+  }> = [];
+
+  for (const item of tags) {
+    const totalPages = Math.max(1, Math.ceil(item.posts.length / SITE.pageSize));
+    for (let page = 1; page <= totalPages; page++) {
+      if (page === 1) {
+        paths.push({
+          params: { tag: item.slug, page: '1' },
+          props: {
+            isRedirect: true,
+            redirectTo: withBase(`/tags/${item.slug}/`),
+          },
+        });
+      } else {
+        paths.push({
+          params: { tag: item.slug, page: String(page) },
+          props: {
+            isRedirect: false,
+            item,
+            page,
+            totalPages,
+          },
+        });
+      }
+    }
+  }
+
+  return paths;
+}
+
+const props = Astro.props;
+const start = !props.isRedirect ? (props.page - 1) * SITE.pageSize : 0;
+---
+
+{props.isRedirect ? (
+  <RedirectPage to={props.redirectTo} />
+) : (
+  <BaseLayout
+    title={`标签：#${props.item.name} · 第 ${props.page} 页`}
+    canonicalPath={`/tags/${props.item.slug}/page/${props.page}/`}
+  >
+    <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
+      <div class="mb-8 border-b border-[var(--border-subtle)] pb-5">
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Tag</p>
+        <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          #{props.item.name} · 第 {props.page} 页
+        </h1>
+      </div>
+
+      <div class="space-y-4">
+        {props.item.posts.slice(start, start + SITE.pageSize).map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+
+      <Pagination
+        currentPage={props.page}
+        totalPages={props.totalPages}
+        basePath={`/tags/${props.item.slug}/`}
+      />
+    </section>
+  </BaseLayout>
+)}

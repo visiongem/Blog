@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getAllPosts, getCategoryAccent, getPostUrl, hugoUrlize } from '../../lib/posts';
+import { withBase } from '../../site.config';
+
+const posts = await getAllPosts();
+
+const byYear = new Map<string, typeof posts>();
+for (const post of posts) {
+  const year = post.data.date ? String(post.data.date.getFullYear()) : '其他';
+  const list = byYear.get(year) || [];
+  list.push(post);
+  byYear.set(year, list);
+}
+const years = Array.from(byYear.entries()).sort((a, b) => {
+  if (a[0] === '其他') return 1;
+  if (b[0] === '其他') return -1;
+  return Number(b[0]) - Number(a[0]);
+});
+---
+
+<BaseLayout title="归档" canonicalPath="/archives/">
+  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
+    <div class="mb-10 border-b border-[var(--border-subtle)] pb-5">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Timeline</p>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        文章归档
+      </h1>
+      <p class="mt-2 text-sm text-[var(--text-secondary)]">
+        共 {posts.length} 篇文章，跨越 {years.length} 个年份。
+      </p>
+    </div>
+
+    <div class="space-y-12">
+      {years.map(([year, yearPosts]) => (
+        <section>
+          <div class="mb-4 flex items-baseline gap-3">
+            <h2 class="font-mono text-2xl font-bold text-[var(--text-primary)]">{year}</h2>
+            <span class="font-mono text-xs text-[var(--text-muted)]">{yearPosts.length} 篇</span>
+          </div>
+
+          <ul class="space-y-2 border-l border-[var(--border-subtle)] pl-5">
+            {yearPosts.map((post) => {
+              const cat = post.data.categories[0];
+              const accent = getCategoryAccent(cat);
+              return (
+                <li class="group relative flex flex-col gap-1.5 rounded-xl px-3 py-2.5 transition hover:bg-[var(--bg-surface)] sm:flex-row sm:items-center sm:justify-between">
+                  <span class="absolute -left-[25px] top-4 h-2 w-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] group-hover:bg-[var(--accent)] transition" />
+                  <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+                    <time class="shrink-0 font-mono text-xs text-[var(--text-muted)]">
+                      {formatDate(post.data.date).slice(5)}
+                    </time>
+                    <a
+                      href={getPostUrl(post)}
+                      class="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition"
+                    >
+                      {post.data.title}
+                    </a>
+                  </div>
+                  {cat && (
+                    <a
+                      href={withBase(`/categories/${hugoUrlize(cat)}/`)}
+                      class={`badge-${accent} shrink-0 self-start rounded px-2 py-0.5 text-[11px] sm:self-center`}
+                    >
+                      {cat}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

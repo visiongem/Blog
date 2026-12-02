@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
+import { getAllPosts, getCategories, hugoUrlize } from '../lib/posts';
+import { SITE, withBase } from '../site.config';
+
+const posts = await getAllPosts();
+const categories = getCategories(posts);
+const totalPages = Math.max(1, Math.ceil(posts.length / SITE.pageSize));
+const pagePosts = posts.slice(0, SITE.pageSize);
+---
+
+<BaseLayout title="" description={SITE.description} canonicalPath="/">
+  <!-- Hero Section: Personal Tech Portal -->
+  <section class="relative mx-auto max-w-5xl px-4 pt-12 pb-10 sm:px-6 sm:pt-16 sm:pb-14">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]"
+        >
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+          </span>
+          <span class="font-mono">Android · Kotlin · Web3 · AI Engineering</span>
+        </div>
+
+        <h1 class="mt-5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl sm:leading-[1.15]">
+          Hi, I'm <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">{SITE.author}</span>.
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          Android / Kotlin 开发者，长期记录移动端架构、区块链安全科普与 AI 工程工作流的实战笔记。把复杂概念讲透，让每篇文章都能直接落地。
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={withBase('/series/')}
+            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:brightness-110"
+          >
+            探索专栏 / 合集
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={withBase('/posts/')}
+            class="tech-card inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-[var(--text-primary)]"
+          >
+            全部 {posts.length} 篇文章
+          </a>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="mt-7 flex flex-wrap items-center gap-5 text-sm text-[var(--text-secondary)]">
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+            GitHub
+          </a>
+          <button
+            type="button"
+            data-open-wechat
+            class="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition cursor-pointer"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            公众号
+          </button>
+          <a
+            href={withBase('/index.xml')}
+            class="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" />
+            </svg>
+            RSS 订阅
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Terminal / Focus Areas Card -->
+      <div class="lg:col-span-5">
+        <div class="tech-card relative overflow-hidden rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+            <div class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+            </div>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">focus.areas.ts</span>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            {SITE.focusAreas.map((area) => {
+              const cat = categories.find((c) => c.slug === hugoUrlize(area.category));
+              return (
+                <a
+                  href={withBase(`/categories/${hugoUrlize(area.category)}/`)}
+                  class="group flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 p-3.5 transition hover:border-[var(--border-strong)]"
+                >
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class={`badge-${area.accent} rounded px-1.5 py-0.5 font-mono text-[11px] font-medium`}>
+                        {area.name}
+                      </span>
+                    </div>
+                    <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {area.tagline}
+                    </p>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--accent)]">
+                    {cat ? `${cat.count} 篇` : '→'}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Topics Bento Grid -->
+  <section class="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+    <div class="mb-5 flex items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Curated Tracks</p>
+        <h2 class="mt-1 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+          精选专题路线
+        </h2>
+      </div>
+      <a
+        href={withBase('/series/')}
+        class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition"
+      >
+        查看全部专栏/合集 →
+      </a>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      {SITE.featuredTopics.map((topic) => (
+        <a
+          href={withBase(`/topics/${topic.anchor}`)}
+          class="tech-card group flex flex-col justify-between rounded-2xl p-5"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold text-[var(--text-muted)]">TRACK {topic.index}</span>
+              <span class={`badge-${topic.accent} rounded-md px-2 py-0.5 text-[11px] font-medium`}>
+                {topic.category}
+              </span>
+            </div>
+            <h3 class="mt-3 text-base font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent)] transition">
+              {topic.title}
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+              {topic.summary}
+            </p>
+          </div>
+          <div class="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs">
+            <span class="font-mono text-[var(--text-muted)]">{topic.count} 篇循序渐进</span>
+            <span class="font-medium text-[var(--accent)] transition group-hover:translate-x-0.5">开始阅读 →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Latest Articles Stream -->
+  <section class="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Latest Writing</p>
+        <h2 class="mt-1 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+          最新文章
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a
+          href={withBase('/posts/')}
+          class="rounded-lg border border-[var(--border-strong)] bg-sky-500/10 px-3 py-1 text-xs font-medium text-[var(--accent)]"
+        >
+          全部
+        </a>
+        {categories.slice(0, 5).map((cat) => (
+          <a
+            href={withBase(`/categories/${cat.slug}/`)}
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition"
+          >
+            {cat.name}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      {pagePosts.map((post) => (
+        <PostCard post={post} />
+      ))}
+    </div>
+
+    <Pagination currentPage={1} totalPages={totalPages} basePath="/" />
+  </section>
+</BaseLayout>

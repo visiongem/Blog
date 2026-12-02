@@ -1,0 +1,442 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RedirectPage from '../../components/RedirectPage.astro';
+import {
+  formatDate,
+  getAllPosts,
+  getCategoryAccent,
+  getEditUrl,
+  getPostSeriesContext,
+  getPostSummary,
+  getPostUrl,
+  getReadingStats,
+  hugoUrlize,
+  resolveCoverUrl,
+  type PostEntry,
+  type PostSeriesContext,
+} from '../../lib/posts';
+import { withBase } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const paths: Array<{
+    params: { slug: string };
+    props:
+      | {
+          isAlias: false;
+          post: PostEntry;
+          prevPost: PostEntry | null;
+          nextPost: PostEntry | null;
+          seriesCtx: PostSeriesContext | null;
+        }
+      | { isAlias: true; redirectTo: string };
+  }> = [];
+
+  const seen = new Set<string>();
+
+  posts.forEach((post, index) => {
+    seen.add(post.id);
+    paths.push({
+      params: { slug: post.id },
+      props: {
+        isAlias: false,
+        post,
+        prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+        nextPost: index > 0 ? posts[index - 1] : null,
+        seriesCtx: getPostSeriesContext(post, posts),
+      },
+    });
+  });
+
+  // Register frontmatter aliases under /posts/<alias>/
+  for (const post of posts) {
+    for (const alias of post.data.aliases || []) {
+      const m = alias.match(/^\/?posts\/([^/]+)\/?$/i);
+      if (!m) continue;
+      const aliasSlug = m[1].toLowerCase();
+      if (seen.has(aliasSlug)) continue;
+      seen.add(aliasSlug);
+      paths.push({
+        params: { slug: aliasSlug },
+        props: {
+          isAlias: true,
+          redirectTo: getPostUrl(post),
+        },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const props = Astro.props;
+const isAlias = props.isAlias;
+const post = !isAlias ? props.post : null;
+const seriesCtx = !isAlias ? props.seriesCtx : null;
+const rendered = post ? await render(post) : null;
+const Content = rendered?.Content;
+const headings = (rendered?.headings || []).filter((h) => h.depth >= 2 && h.depth <= 3);
+const primaryCategory = post?.data.categories[0];
+const accent = getCategoryAccent(primaryCategory);
+const coverUrl = post ? resolveCoverUrl(post.data.cover?.image) : null;
+const stats = post ? getReadingStats(post.body) : { words: 0, minutes: 1 };
+---
+
+{isAlias ? (
+  <RedirectPage to={props.redirectTo} />
+) : (
+  post &&
+  Content && (
+    <BaseLayout
+      title={post.data.title}
+      description={getPostSummary(post, 155)}
+      canonicalPath={`/posts/${post.id}/`}
+      ogType="article"
+      ogImage={coverUrl}
+      showProgress={true}
+    >
+      <div class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+        <!-- Breadcrumb -->
+        <nav class="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-muted)]" aria-label="面包屑">
+          <a href={withBase('/')} class="hover:text-[var(--accent)] transition">首页</a>
+          <span>/</span>
+          <a href={withBase('/posts/')} class="hover:text-[var(--accent)] transition">文章</a>
+          {primaryCategory && (
+            <>
+              <span>/</span>
+              <a
+                href={withBase(`/categories/${hugoUrlize(primaryCategory)}/`)}
+                class="hover:text-[var(--accent)] transition"
+              >
+                {primaryCategory}
+              </a>
+            </>
+          )}
+        </nav>
+
+        <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+          <!-- Main Article Column -->
+          <article class="min-w-0 lg:col-span-9">
+            <header class="border-b border-[var(--border-subtle)] pb-7">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                {post.data.categories.map((cat) => (
+                  <a
+                    href={withBase(`/categories/${hugoUrlize(cat)}/`)}
+                    class={`badge-${accent} rounded-md px-2.5 py-0.5 font-medium transition hover:opacity-85`}
+                  >
+                    {cat}
+                  </a>
+                ))}
+                {seriesCtx && (
+                  <a
+                    href={withBase(`/series/${seriesCtx.series.slug}/`)}
+                    class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-sky-500/10 px-2.5 py-0.5 font-mono text-xs text-[var(--accent)] hover:bg-sky-500/15 transition"
+                  >
+                    <span>专栏：{seriesCtx.series.name}</span>
+                    <span class="opacity-75">
+                      ({seriesCtx.currentIndex + 1}/{seriesCtx.series.count})
+                    </span>
+                  </a>
+                )}
+                {post.data.date && (
+                  <>
+                    <time datetime={post.data.date.toISOString()} class="font-mono text-[var(--text-muted)]">
+                      {formatDate(post.data.date)}
+                    </time>
+                    <span class="text-[var(--text-muted)]">·</span>
+                  </>
+                )}
+                <span class="font-mono text-[var(--text-muted)]">约 {stats.words} 字</span>
+                <span class="text-[var(--text-muted)]">·</span>
+                <span class="font-mono text-[var(--text-muted)]">{stats.minutes} 分钟阅读</span>
+              </div>
+
+              <h1 class="mt-4 text-2xl font-bold leading-tight tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                {post.data.title}
+              </h1>
+
+              {post.data.tags.length > 0 && (
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                  {post.data.tags.map((tag) => (
+                    <a
+                      href={withBase(`/tags/${hugoUrlize(tag)}/`)}
+                      class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--accent)] transition"
+                    >
+                      #{tag}
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              {coverUrl && !post.data.cover?.hiddenInSingle && (
+                <div class="mt-6 overflow-hidden rounded-2xl border border-[var(--border-subtle)]">
+                  <img
+                    src={coverUrl}
+                    alt={post.data.cover?.alt || post.data.title}
+                    class="max-h-[420px] w-full object-cover"
+                  />
+                </div>
+              )}
+            </header>
+
+            <!-- Mobile Collapsible TOC -->
+            {headings.length > 0 && (
+              <details class="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:hidden">
+                <summary class="cursor-pointer font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                  文章目录 ({headings.length})
+                </summary>
+                <ul class="mt-3 space-y-2 border-l border-[var(--border-subtle)] pl-3 text-sm">
+                  {headings.map((h) => (
+                    <li class={h.depth === 3 ? 'pl-3 text-xs' : ''}>
+                      <a href={`#${h.slug}`} class="text-[var(--text-secondary)] hover:text-[var(--accent)]">
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+
+            <!-- Markdown Content -->
+            <div class="prose prose-tech mt-8">
+              <Content />
+            </div>
+
+            <!-- Series Sequential Reading Navigation -->
+            {seriesCtx && (
+              <section class="tech-card mt-12 rounded-2xl p-5 sm:p-6" aria-label="合集连读导航">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+                      Series · 第 {seriesCtx.currentIndex + 1} / {seriesCtx.series.count} 篇
+                    </p>
+                    <h2 class="mt-0.5 text-base font-bold text-[var(--text-primary)]">
+                      <a
+                        href={withBase(`/series/${seriesCtx.series.slug}/`)}
+                        class="hover:text-[var(--accent)] transition"
+                      >
+                        {seriesCtx.series.name}
+                      </a>
+                    </h2>
+                  </div>
+                  <a
+                    href={withBase(`/series/${seriesCtx.series.slug}/`)}
+                    class="font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--accent)] transition"
+                  >
+                    全部 {seriesCtx.series.count} 篇 →
+                  </a>
+                </div>
+
+                <details class="mt-3.5">
+                  <summary class="cursor-pointer font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--accent)]">
+                    展开合集目录
+                  </summary>
+                  <ol class="mt-3 space-y-1.5 border-l border-[var(--border-subtle)] pl-3 text-xs">
+                    {seriesCtx.series.posts.map((sp, sIdx) => {
+                      const isCurrent = sp.id === post.id;
+                      return (
+                        <li class="flex items-baseline gap-2">
+                          <span class="font-mono text-[var(--text-muted)]">
+                            {String(sp.data.series_order ?? sIdx + 1).padStart(2, '0')}.
+                          </span>
+                          {isCurrent ? (
+                            <span class="font-semibold text-[var(--accent)]">{sp.data.title}（当前）</span>
+                          ) : (
+                            <a
+                              href={getPostUrl(sp)}
+                              class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition"
+                            >
+                              {sp.data.title}
+                            </a>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </details>
+
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                  {seriesCtx.prevInSeries ? (
+                    <a
+                      href={getPostUrl(seriesCtx.prevInSeries)}
+                      class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 p-3 transition hover:border-[var(--border-strong)]"
+                    >
+                      <span class="font-mono text-[11px] text-[var(--text-muted)]">← 合集上一篇</span>
+                      <p class="mt-1 line-clamp-1 text-xs font-medium text-[var(--text-primary)]">
+                        {seriesCtx.prevInSeries.data.title}
+                      </p>
+                    </a>
+                  ) : (
+                    <div />
+                  )}
+
+                  {seriesCtx.nextInSeries ? (
+                    <a
+                      href={getPostUrl(seriesCtx.nextInSeries)}
+                      class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 p-3 text-right transition hover:border-[var(--border-strong)]"
+                    >
+                      <span class="font-mono text-[11px] text-[var(--text-muted)]">合集下一篇 →</span>
+                      <p class="mt-1 line-clamp-1 text-xs font-medium text-[var(--text-primary)]">
+                        {seriesCtx.nextInSeries.data.title}
+                      </p>
+                    </a>
+                  ) : (
+                    <div />
+                  )}
+                </div>
+              </section>
+            )}
+
+            <!-- Post Footer Actions -->
+            <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
+              <span>{post.data.date ? `发布于 ${formatDate(post.data.date)}` : ''}</span>
+              <a
+                href={getEditUrl(post)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)] transition"
+              >
+                在 GitHub 上编辑此文 ↗
+              </a>
+            </div>
+
+            <!-- Prev / Next Navigation -->
+            <nav class="mt-8 grid gap-4 sm:grid-cols-2" aria-label="上下篇导航">
+              {!isAlias && props.nextPost ? (
+                <a
+                  href={getPostUrl(props.nextPost)}
+                  class="tech-card group rounded-2xl p-4"
+                >
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    ← 较新一篇
+                  </span>
+                  <p class="mt-1.5 line-clamp-2 text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition">
+                    {props.nextPost.data.title}
+                  </p>
+                </a>
+              ) : (
+                <div />
+              )}
+
+              {!isAlias && props.prevPost ? (
+                <a
+                  href={getPostUrl(props.prevPost)}
+                  class="tech-card group rounded-2xl p-4 text-right"
+                >
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    较早一篇 →
+                  </span>
+                  <p class="mt-1.5 line-clamp-2 text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition">
+                    {props.prevPost.data.title}
+                  </p>
+                </a>
+              ) : (
+                <div />
+              )}
+            </nav>
+          </article>
+
+          <!-- Desktop Sticky TOC Sidebar -->
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-24 space-y-6">
+              {headings.length > 0 && (
+                <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-4 backdrop-blur-sm">
+                  <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    On this page
+                  </p>
+                  <ul
+                    id="desktop-toc"
+                    class="toc-scroll mt-3 max-h-[60vh] space-y-1.5 overflow-y-auto border-l border-[var(--border-subtle)] pl-3 text-xs"
+                  >
+                    {headings.map((h) => (
+                      <li class={h.depth === 3 ? 'pl-2.5' : ''}>
+                        <a
+                          href={`#${h.slug}`}
+                          data-toc-link={h.slug}
+                          class="block py-0.5 leading-snug text-[var(--text-secondary)] transition hover:text-[var(--accent)]"
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div class="flex flex-col gap-2 px-1 text-xs text-[var(--text-muted)]">
+                <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="hover:text-[var(--accent)] transition">
+                  ↑ 返回顶部
+                </a>
+                <a
+                  href={getEditUrl(post)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-[var(--accent)] transition"
+                >
+                  ↗ 在 GitHub 上改进本文
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Lightbox & TOC ScrollSpy -->
+      <div
+        id="img-lightbox"
+        class="fixed inset-0 z-50 hidden cursor-zoom-out items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+      >
+        <img id="img-lightbox-target" src="" alt="" class="max-h-[90vh] max-w-[92vw] rounded-xl shadow-2xl" />
+      </div>
+
+      <script>
+        // ScrollSpy for desktop TOC
+        const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+        if (tocLinks.length > 0) {
+          const headings = tocLinks
+            .map((link) => document.getElementById(link.getAttribute('data-toc-link') || ''))
+            .filter(Boolean);
+
+          const setActive = (id) => {
+            tocLinks.forEach((link) => {
+              const match = link.getAttribute('data-toc-link') === id;
+              link.classList.toggle('text-[var(--accent)]', match);
+              link.classList.toggle('font-semibold', match);
+            });
+          };
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  setActive(entry.target.id);
+                  break;
+                }
+              }
+            },
+            { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+          );
+          headings.forEach((h) => observer.observe(h));
+        }
+
+        // Click-to-zoom images inside article prose
+        const lightbox = document.getElementById('img-lightbox');
+        const lightboxImg = document.getElementById('img-lightbox-target');
+        document.querySelectorAll('.prose-tech img').forEach((img) => {
+          img.addEventListener('click', () => {
+            if (!lightbox || !lightboxImg) return;
+            lightboxImg.setAttribute('src', img.getAttribute('src') || '');
+            lightboxImg.setAttribute('alt', img.getAttribute('alt') || '');
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+          });
+        });
+        lightbox?.addEventListener('click', () => {
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+        });
+      </script>
+    </BaseLayout>
+  )
+)}

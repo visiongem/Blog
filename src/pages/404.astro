@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../site.config';
+---
+
+<BaseLayout title="404 页面未找到" canonicalPath="/404.html">
+  <section class="mx-auto flex max-w-3xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
+    <p class="font-mono text-sm font-semibold text-[var(--accent)]">ERROR 404</p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+      页面未找到
+    </h1>
+    <p class="mt-4 max-w-md text-sm text-[var(--text-secondary)]">
+      你访问的地址可能已移动或不存在。可以回到首页、浏览专题路线，或直接搜索关键词。
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href={withBase('/')}
+        class="rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white"
+      >
+        返回首页
+      </a>
+      <a
+        href={withBase('/search/')}
+        class="tech-card rounded-xl px-5 py-2.5 text-sm font-medium text-[var(--text-primary)]"
+      >
+        站内搜索
+      </a>
+    </div>
+  </section>
+</BaseLayout>

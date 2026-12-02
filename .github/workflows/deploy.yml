@@ -1,4 +1,4 @@
-name: Deploy Hugo to GitHub Pages
+name: Deploy Astro to GitHub Pages
 
 on:
   push:
@@ -22,29 +22,37 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          hugo-version: '0.162.1'
-          extended: true
+          node-version: '22'
+          cache: 'npm'
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
+      - name: Install dependencies
+        run: npm ci
+
       - name: Build and validate production
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+          ASTRO_OUT_DIR: ./public
         run: |
-          hugo --minify --destination public
+          npm run build
           python3 scripts/preserve_feeds.py public
           python3 scripts/check_site.py public
 
       - name: Build and validate drafts
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+          INCLUDE_DRAFTS: 'true'
+          ASTRO_OUT_DIR: ${{ runner.temp }}/blog-drafts
         run: |
-          hugo -D --destination "$RUNNER_TEMP/blog-drafts"
+          npm run build
           python3 scripts/preserve_feeds.py "$RUNNER_TEMP/blog-drafts"
           python3 scripts/check_site.py "$RUNNER_TEMP/blog-drafts"
 

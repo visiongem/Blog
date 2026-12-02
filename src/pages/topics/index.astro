@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts } from '../../lib/posts';
+import { loadTopicSections } from '../../lib/topics';
+import { withBase } from '../../site.config';
+
+const posts = await getAllPosts();
+const sections = loadTopicSections(posts);
+---
+
+<BaseLayout
+  title="专题阅读"
+  description="按问题和阅读顺序，找到值得接着读的文章。"
+  canonicalPath="/topics/"
+>
+  <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
+    <div class="mb-10 border-b border-[var(--border-subtle)] pb-6">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Reading Tracks</p>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        专题阅读
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+        第一次来，可以从下面三个专题挑一个。每组按建议阅读顺序排列，也可以直接跳到你遇到的问题。
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      {sections.map((section, secIdx) => (
+        <section
+          id={section.anchor}
+          class="tech-card scroll-mt-24 rounded-2xl p-6 sm:p-8"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+            <div class="flex items-center gap-3">
+              <span class={`badge-${section.accent} rounded-lg px-2.5 py-1 font-mono text-xs font-semibold`}>
+                TRACK 0{secIdx + 1}
+              </span>
+              <h2 class="text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+                {section.title}
+              </h2>
+            </div>
+            <span class="font-mono text-xs text-[var(--text-muted)]">
+              {section.items.length} 篇文章
+            </span>
+          </div>
+
+          <ol class="mt-5 space-y-2.5">
+            {section.items.map((item, idx) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="group flex items-center justify-between gap-4 rounded-xl border border-transparent bg-[var(--bg-canvas)]/70 px-4 py-3 transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
+                >
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-xs text-[var(--text-muted)] group-hover:border-[var(--border-strong)] group-hover:text-[var(--accent)]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition">
+                      {item.label}
+                    </span>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs text-[var(--text-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--accent)]">
+                    阅读 →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+
+          {section.note && (
+            <p class="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/8 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+              {section.note}
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 p-5 text-sm text-[var(--text-secondary)]">
+      更多文章可以从
+      <a href={withBase('/archives/')} class="mx-1 font-medium text-[var(--accent)] hover:underline">归档</a>
+      或
+      <a href={withBase('/search/')} class="mx-1 font-medium text-[var(--accent)] hover:underline">搜索</a>
+      查找。
+    </div>
+  </section>
+</BaseLayout>

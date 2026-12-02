@@ -1,0 +1,42 @@
+---
+import { SITE, withBase } from '../site.config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/50">
+  <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div>
+      <div class="flex items-center gap-2 font-mono text-sm font-semibold text-[var(--text-primary)]">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        {SITE.title}
+      </div>
+      <p class="mt-1.5 text-xs text-[var(--text-muted)]">
+        © {year} {SITE.author} · Android / Kotlin · 区块链 · AI 工程实践
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)]">
+      <a href={withBase('/series/')} class="hover:text-[var(--accent)] transition">专栏/合集</a>
+      <a href={withBase('/topics/')} class="hover:text-[var(--accent)] transition">专题路线</a>
+      <a href={withBase('/archives/')} class="hover:text-[var(--accent)] transition">归档</a>
+      <a href={withBase('/categories/')} class="hover:text-[var(--accent)] transition">分类</a>
+      <a href={withBase('/tags/')} class="hover:text-[var(--accent)] transition">标签</a>
+      <a href={withBase('/projects/')} class="hover:text-[var(--accent)] transition">项目</a>
+      <a href={withBase('/search/')} class="hover:text-[var(--accent)] transition">搜索</a>
+      <a href={withBase('/index.xml')} class="hover:text-[var(--accent)] transition">RSS</a>
+      <a href={withBase('/llms.txt')} class="font-mono hover:text-[var(--accent)] transition">llms.txt</a>
+      <button type="button" data-open-wechat class="hover:text-[var(--accent)] transition cursor-pointer">
+        公众号
+      </button>
+      <a
+        href={SITE.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--accent)] transition"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</footer>

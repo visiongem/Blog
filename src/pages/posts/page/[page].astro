@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import Pagination from '../../../components/Pagination.astro';
+import RedirectPage from '../../../components/RedirectPage.astro';
+import { getAllPosts } from '../../../lib/posts';
+import { SITE, withBase } from '../../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const totalPages = Math.max(1, Math.ceil(posts.length / SITE.pageSize));
+  const paths = [];
+  for (let page = 1; page <= totalPages; page++) {
+    const start = (page - 1) * SITE.pageSize;
+    paths.push({
+      params: { page: String(page) },
+      props: {
+        page,
+        totalPages,
+        posts: posts.slice(start, start + SITE.pageSize),
+      },
+    });
+  }
+  return paths;
+}
+
+const { page, totalPages, posts } = Astro.props;
+---
+
+{page === 1 ? (
+  <RedirectPage to={withBase('/posts/')} />
+) : (
+  <BaseLayout title={`全部文章 · 第 ${page} 页`} canonicalPath={`/posts/page/${page}/`}>
+    <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
+      <div class="mb-8 border-b border-[var(--border-subtle)] pb-5">
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Posts</p>
+        <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          全部文章 · 第 {page} 页
+        </h1>
+      </div>
+
+      <div class="space-y-4">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+
+      <Pagination currentPage={page} totalPages={totalPages} basePath="/posts/" />
+    </section>
+  </BaseLayout>
+)}

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../site.config';
+
+const indexJsonUrl = withBase('/index.json');
+---
+
+<BaseLayout title="搜索" canonicalPath="/search/">
+  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
+    <div class="mb-8 border-b border-[var(--border-subtle)] pb-5">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Search</p>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        站内搜索
+      </h1>
+      <p class="mt-2 text-sm text-[var(--text-secondary)]">
+        支持按标题、摘要、标签与正文检索，也可以随时按 <kbd class="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-xs">⌘K</kbd> 唤起全局搜索。
+      </p>
+    </div>
+
+    <div class="relative">
+      <svg
+        class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--text-muted)]"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="page-search-input"
+        type="search"
+        placeholder="试试输入：Kotlin、Compose、USDT、CLAUDE、面试…"
+        autofocus
+        class="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-3.5 pl-12 pr-4 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+      />
+    </div>
+
+    <p id="page-search-meta" class="mt-4 font-mono text-xs text-[var(--text-muted)]"></p>
+    <div id="page-search-results" class="mt-4 space-y-3"></div>
+  </section>
+
+  <script define:vars={{ indexJsonUrl }}>
+    const input = document.getElementById('page-search-input');
+    const resultsEl = document.getElementById('page-search-results');
+    const metaEl = document.getElementById('page-search-meta');
+    let docs = [];
+
+    async function init() {
+      try {
+        const res = await fetch(indexJsonUrl);
+        docs = await res.json();
+        metaEl.textContent = `已加载 ${docs.length} 篇文章索引`;
+      } catch {
+        metaEl.textContent = '搜索索引加载失败';
+      }
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q && input) {
+        input.value = q;
+        runSearch(q);
+      }
+    }
+
+    function runSearch(raw) {
+      const q = raw.trim().toLowerCase();
+      if (!q) {
+        resultsEl.innerHTML = '';
+        metaEl.textContent = `已加载 ${docs.length} 篇文章索引`;
+        return;
+      }
+      const terms = q.split(/\s+/).filter(Boolean);
+      const matched = docs
+        .map((doc) => {
+          const title = (doc.title || '').toLowerCase();
+          const summary = (doc.summary || '').toLowerCase();
+          const content = (doc.content || '').toLowerCase();
+          let score = 0;
+          for (const t of terms) {
+            if (title.includes(t)) score += 10;
+            else if (summary.includes(t)) score += 4;
+            else if (content.includes(t)) score += 1;
+            else return null;
+          }
+          return { doc, score };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.doc);
+
+      metaEl.textContent = `找到 ${matched.length} 篇匹配文章`;
+      if (!matched.length) {
+        resultsEl.innerHTML =
+          '<div class="tech-card rounded-2xl p-8 text-center text-sm text-[var(--text-muted)]">没有找到相关文章，请尝试其他关键词。</div>';
+        return;
+      }
+
+      resultsEl.innerHTML = matched
+        .map(
+          (item) => `
+          <a href="${item.permalink}" class="tech-card block rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-semibold text-[var(--text-primary)]">${item.title}</h2>
+              ${item.date ? `<span class="font-mono text-xs text-[var(--text-muted)]">${item.date}</span>` : ''}
+            </div>
+            ${item.summary ? `<p class="mt-2 line-clamp-2 text-sm text-[var(--text-secondary)]">${item.summary}</p>` : ''}
+          </a>`
+        )
+        .join('');
+    }
+
+    input?.addEventListener('input', (e) => runSearch(e.target.value));
+    init();
+  </script>
+</BaseLayout>

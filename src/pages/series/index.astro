@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getAllPosts, getCategoryAccent, getPostUrl, getSeriesList } from '../../lib/posts';
+import { loadTopicSections } from '../../lib/topics';
+import { withBase } from '../../site.config';
+
+const posts = await getAllPosts();
+const seriesList = getSeriesList(posts);
+const topicSections = loadTopicSections(posts);
+---
+
+<BaseLayout
+  title="专栏 / 合集"
+  description="按公众号合集与精选阅读路线系统连读文章。"
+  canonicalPath="/series/"
+>
+  <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">Series & Curated Tracks</p>
+        <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          专栏 / 合集
+        </h1>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          分类负责划分大领域，合集负责串起连读路径。对应公众号合集的系列文章按序编排，方便系统阅读。
+        </p>
+      </div>
+      <a
+        href={withBase('/topics/')}
+        class="tech-card rounded-xl px-3.5 py-2 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--accent)]"
+      >
+        专题阅读页 (/topics/) →
+      </a>
+    </div>
+
+    <!-- Frontmatter-driven Series (1:1 with WeChat Collections) -->
+    {seriesList.length > 0 && (
+      <div class="mb-14">
+        <div class="mb-5 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+            系列合集 <span class="ml-1.5 font-mono text-xs font-normal text-[var(--text-muted)]">({seriesList.length})</span>
+          </h2>
+          <span class="font-mono text-xs text-[var(--text-muted)]">由 frontmatter series 自动聚合</span>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2">
+          {seriesList.map((series, idx) => {
+            const accent = getCategoryAccent(series.posts[0]?.data.categories[0]);
+            return (
+              <div class="tech-card flex flex-col justify-between rounded-2xl p-6">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class={`badge-${accent} rounded-md px-2.5 py-0.5 font-mono text-xs font-semibold`}>
+                      SERIES {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span class="font-mono text-xs text-[var(--text-muted)]">
+                      {series.count} 篇{series.latestDate ? ` · 更新于 ${formatDate(series.latestDate)}` : ''}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-3 text-lg font-bold text-[var(--text-primary)]">
+                    <a href={withBase(`/series/${series.slug}/`)} class="hover:text-[var(--accent)] transition">
+                      {series.name}
+                    </a>
+                  </h3>
+
+                  <ol class="mt-4 space-y-2">
+                    {series.posts.slice(0, 4).map((post, pIdx) => (
+                      <li class="flex items-baseline gap-2.5 text-sm">
+                        <span class="shrink-0 font-mono text-xs text-[var(--text-muted)]">
+                          {String(post.data.series_order ?? pIdx + 1).padStart(2, '0')}.
+                        </span>
+                        <a
+                          href={getPostUrl(post)}
+                          class="line-clamp-1 text-[var(--text-secondary)] hover:text-[var(--accent)] transition"
+                        >
+                          {post.data.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div class="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 text-xs">
+                  <a
+                    href={getPostUrl(series.posts[0])}
+                    class="font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition"
+                  >
+                    从第一篇开始 →
+                  </a>
+                  <a
+                    href={withBase(`/series/${series.slug}/`)}
+                    class="font-mono font-medium text-[var(--accent)] hover:underline"
+                  >
+                    查看全部 {series.count} 篇
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    )}
+
+    <!-- Curated Reading Tracks (Synced with content/topics.md) -->
+    <div>
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+          精选专题路线
+        </h2>
+        <span class="font-mono text-xs text-[var(--text-muted)]">同步自 content/topics.md</span>
+      </div>
+
+      <div class="space-y-6">
+        {topicSections.map((section, secIdx) => (
+          <section id={section.anchor} class="tech-card scroll-mt-24 rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+              <div class="flex items-center gap-3">
+                <span class={`badge-${section.accent} rounded-lg px-2.5 py-1 font-mono text-xs font-semibold`}>
+                  TRACK 0{secIdx + 1}
+                </span>
+                <h3 class="text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                  {section.title}
+                </h3>
+              </div>
+              <span class="font-mono text-xs text-[var(--text-muted)]">{section.items.length} 篇连读</span>
+            </div>
+
+            <ol class="mt-4 space-y-2">
+              {section.items.map((item, idx) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="group flex items-center justify-between gap-4 rounded-xl border border-transparent bg-[var(--bg-canvas)]/70 px-4 py-2.5 transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
+                  >
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--accent)]">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span class="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition">
+                        {item.label}
+                      </span>
+                    </div>
+                    <span class="shrink-0 font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--accent)]">
+                      阅读 →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+
+            {section.note && (
+              <p class="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/8 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+                {section.note}
+              </p>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+
+    {seriesList.length === 0 && (
+      <div class="mt-10 rounded-2xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 p-5 text-xs leading-relaxed text-[var(--text-muted)]">
+        提示：在任意文章的 frontmatter 中添加
+        <code class="mx-1 rounded bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono text-[var(--accent)]">series: "合集名称"</code>
+        与
+        <code class="mx-1 rounded bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono text-[var(--accent)]">series_order: 1</code>
+        ，即可自动在此生成对应的公众号合集卡片、合集详情页与文章内连读导航。
+      </div>
+    )}
+  </section>
+</BaseLayout>
