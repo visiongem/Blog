@@ -17,3 +17,4 @@
 # Local workflow outputs and browser artifacts
 /output/
 /.playwright-mcp/
+/wechat/scratch/
