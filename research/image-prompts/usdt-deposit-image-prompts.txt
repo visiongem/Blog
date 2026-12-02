@@ -1,0 +1,12 @@
+生成状态：内置 imagegen 生成封面与流程图均返回 HTTP 401：Your IP is not authorized to make this request。尚无成品，未插入图片占位链接。
+
+封面建议文件名：usdt-deposit-cover.png
+位置：文章封面，正文引言后可复用。
+提示词：
+Create a polished Chinese WeChat article cover, landscape 16:9. Editorial illustration with refined cream paper texture, deep navy type, restrained teal and amber accents, sophisticated soft dimensional paper cut objects, generous breathing space. Main concept: USDT transfer successful on blockchain but exchange deposit still processing. Center composition: two small elegant floating receipt panels beneath large Chinese headline: left green check with exact label “链上成功”, right amber clock with exact label “等待入账”, a subtle connecting line. A small token marked USDT. Exact main headline in two lines: “转账成功了” then “怎么还没到账？”; small subtitle “先别急着再转一次”. All text and essential objects entirely within central 50% width with generous top/bottom margins, so central square crop retains everything meaningful. Background flows across whole wide canvas; NO visible square, NO border around safe zone, NO mock social media screenshot. Large legible crisp Chinese typography, few objects, no extraneous text, no exchange brand logos. 16:9 full bleed.
+
+文中配图建议文件名：usdt-deposit-flow.png
+位置：第一节末尾，第二节之前。
+提示词：
+Use case infographic-diagram. Create a beautiful clear Chinese educational infographic for a WeChat article, landscape 16:9, cream background, navy Chinese type, teal and amber highlights, refined editorial paper-cut illustration, abundant whitespace, large mobile-legible text. Title exactly “链上成功，平台还要处理入账”. Three connected stages left to right with separate illustrations and exact labels: 1 “钱包发起转账” with small “发送 100 USDT”; 2 “链上执行成功” with small “核对币种、地址、数量”; 3 “平台处理充值” with small “确认要求与充值规则”. Use wallet icon, blockchain receipt green check, platform ledger amber clock. Arrow 1 to 2 means transaction processing; arrow 2 to 3 means platform reads chain record, NOT another blockchain payment. Under the second arrow label “平台识别这笔充值”. Bottom clear takeaway exactly “链上转到充值地址 ≠ 平台账户已经入账”. No numeric timing or confirmation counts. No real addresses or real exchange logos. Diagram explains ordinary on-chain USDT deposit to custodial exchange, not bridge. All text exactly as specified, no extra text, elegant layout.
+

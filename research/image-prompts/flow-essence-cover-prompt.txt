@@ -1,0 +1,12 @@
+Generator: built-in image_gen
+
+Use case: ads-marketing.
+Asset type: finished cover image for a Chinese Kotlin/Android technical blog article and WeChat post.
+Create one refined horizontal editorial cover, approximately 2.35:1 aspect ratio, high resolution. Render as a polished raster image ready to publish, no surrounding mockup.
+Article title text, verbatim, with this hierarchy:
+Main title line 1: "从 Sequence 理解"
+Main title line 2: "Kotlin Flow"
+Subtitle: "惰性、挂起与顺序执行"
+Subject: an elegant conceptual illustration of individual data elements moving in sequence along one continuous sculptural path through a few understated processing gates. Make the single-file ordered movement legible; use a pause-like gap in the path as an understated visual metaphor for suspension. This is cover art, not a literal API or concurrency diagram.
+Style: contemporary technical editorial design, precise typography with beautiful simplified-Chinese glyphs and crisp Latin letters; restrained dimensional illustration, tactile matte surfaces, abundant negative space, subtle shadows. Let Kotlin-associated violet and warm orange accents provide a coherent identity against a light neutral background with dark highly readable text. Balance the large title block with the illustration. The title must remain readable at mobile thumbnail size. Keep all important content comfortably inside the cover, with generous safe margins.
+Constraints: reproduce only the three specified text lines. No additional slogans, badges, watermarks or fake code. Do not depict Flow = Sequence or claim they have identical mechanics. No busy futuristic circuitry, robot mascots, neon glow or dense infographic labels.

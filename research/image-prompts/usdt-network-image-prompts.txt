@@ -1,0 +1,16 @@
+Status: Image generation blocked by built-in image_gen HTTP 401 (IP not authorized). No images generated or inserted.
+Intended format: landscape 16:9, cover with invisible centered square crop-safe composition.
+
+COVER PROMPT
+Create a sophisticated Chinese editorial illustration cover, landscape 16:9, preferably 1536x864. Warm cream continuous full-bleed background, navy typography, jade green and coral network paths, refined minimal paper-cut illustration. NO visible frame, no square panel, no crop guides. Centered square cropping must preserve ALL text and key illustration: place them entirely within central 46% of canvas width with comfortable margins, y=12%-85%. Outer side areas only subtle decoration.
+Headline three lines exactly: 都是 USDT / 为什么不能随便 / 选个网络转？
+Large elegant Chinese sans-serif above compact illustration of one green USDT coin poised above a fork between two separate ledger islands, each connected to its own small recipient account symbol. Two islands labeled exactly 网络 A and 网络 B. No connecting bridge between islands, no automatic cross-chain arrows. Imply choice of network, not lost coins or theft. Calm thoughtful magazine aesthetic, generous whitespace, no giant wallet, no extra text, no watermark. All principal subjects centered compactly for invisible square crop safety.
+
+INLINE DIAGRAM PROMPT
+Create Chinese educational infographic, landscape 16:9, preferably 1536x864, warm ivory background, navy text, jade green and muted blue, refined flat paper-cut illustrations, crisp mobile-readable Chinese. Title exactly: 地址一样，余额也分开记
+Subtitle exactly: 兼容网络中的普通私钥账户示例
+Two separate horizontal ledger panels, left titled 网络 A, right titled 网络 B. In each panel show same address text exactly 0x123…ABC, with small caption 同一收款地址. Left green ledger shows 余额：0 → 100 USDT. Right blue ledger shows 余额：0 → 0 USDT.
+Only left panel has an incoming arrow from a small sender icon inside left area, labeled 在 A 上转入 100 USDT. Right panel contains label B 上不会自动增加. No arrow connecting panels. Between them a clear spatial gap and tiny separate ledger icons, emphasizing independently maintained balances rather than disconnected internet.
+Bottom note exactly: 切换钱包网络，只是换一本账本查看
+Smaller footnote exactly: 地址为缩写示意；不代表交易所支持两条网络
+No Ethereum or TRON logos since this specifically concerns compatible networks, no bridges, no actual QR codes, no extra text. Beautiful clear hierarchy and correct math.

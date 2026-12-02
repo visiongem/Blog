@@ -1,0 +1,11 @@
+生成方式：内置 image_gen。日期：2026-11-23。
+两张图片实际尺寸 1672×941，近似 16:9。
+封面标题位于居中正方形裁剪范围，裁剪可能略去两侧手机插画外缘。
+封面：usdt-wallet-recovery-cover.png，建议用于公众号封面及文章开头。
+正文：usdt-wallet-recovery-flow.png，建议放在第二节末尾、第三节之前。
+
+封面提示词：
+Use case: illustration-story. Create a beautiful contemporary Chinese editorial cover, landscape 16:9, target 1536x864. Soft warm ivory paper background, navy typography, jade green and amber accents, tasteful tactile paper-cut / clay hybrid illustration. EXACT headline on three short centered lines: "手机丢了" / "USDT 也没了？". Smaller subtitle "钱包里的钱，到底存在哪". Below text, a lost disconnected phone silhouette and a new smartphone, with a small ledger and key motif connecting visually to the same blockchain record. No coins travelling between phones. No cloud-storage icon. Main illustration and ALL text must fit inside x=29% to x=71% of total canvas width and y=12% to y=87%; side areas are generous natural background only. This is invisible square crop safety, NEVER draw a square frame or box. Modern calm attractive composition, large crisp Chinese characters, no real mnemonic words, no fake addresses, no QR codes, no watermark, no decorative Chinese festival motifs. Coin icon may read USDT. Do not imply recovery guaranteed without backup.
+
+正文说明图提示词：
+Use case: infographic-diagram. Chinese beginner educational illustration, landscape 16:9 target1536x864. Warm ivory, jade, navy, understated amber, clean contemporary editorial style, ample whitespace and very readable Chinese. Title exact "换了手机，为什么还能恢复钱包？". Central layout is a relationship diagram, NOT coins moving from old phone to new phone. Top center an illustrated blockchain ledger labelled "链上记录" and "同一地址的余额". Lower left grey broken phone labelled "旧手机" and small "无法使用". Lower center a paper backup showing ONLY abstract dots and lines, label "正确、完整的恢复资料". Arrow from backup to lower-right new phone labelled "新手机上的兼容钱包", arrow text "恢复原账户". A clearly labelled line connects new phone to the SAME top ledger: "查询余额、管理账户". Do not show a successful money-transfer arrow, do not show actual seed words, cloud backups, private keys uploaded to blockchain, or invented wallet UI. Bottom exact takeaway: "恢复的是账户控制能力，币没有从手机搬到手机". Small footnote "适用于常见助记词钱包；额外口令和账户规则也要匹配". No festive motifs, no watermark.

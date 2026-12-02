@@ -1,0 +1,9 @@
+Tool: built-in image_gen.imagegen.
+Cover: generated successfully, 1672x941 (approximately 16:9), saved at static/images/usdt-fake-token/cover.png.
+Inline diagram: two calls failed with HTTP 401 (IP not authorized); not generated.
+
+COVER
+Chinese editorial illustration cover, landscape 16:9 preferably 1536x864. Warm cream continuous background, navy typography, jade green and small amber accents, elegant restrained paper-cut editorial art. NO frame or square. All key text and complete illustration within central 46% canvas width, y12%-85%, for safe centered square crop, side regions decorative only. Headline exactly three lines: 钱包突然多了 / 5000 USDT / 真能转出去吗？. Below a compact smartphone wallet balance card showing only USDT 5000, a large magnifying glass inspecting a small token identity tag, two similar green coins with subtle differing markings to imply uncertain identity. No guaranteed windfall or theft claim. No extra words, no QR codes, no watermark. Refined high-quality magazine composition, ample whitespace, mobile legibility.
+
+DIAGRAM
+Chinese educational infographic, 16:9 landscape preferably 1536x864, warm ivory navy jade and amber, refined flat paper-cut art, clear large text. Title exactly: 都叫 USDT，不代表是同一种币. Two equal ledger panels side by side. Left green panel heading Tether 官方 USDT, labels 网络：以太坊 / 简称：USDT / 合约：官方公布的地址 / 余额：100. Right amber panel heading 某人创建的同名代币, labels 网络：以太坊 / 简称：USDT / 合约：另一个地址 / 余额：5000. Each ledger has its own distinct address tag icon, no real addresses, no arrow merging balances. Bottom emphasis exactly: 不能合并成 5100 个官方 USDT. Footer exactly: 核对网络与完整合约地址，不能只看名称和图标. All Chinese exact, large legible, no extra text, no watermark. This is an example comparing two contracts on SAME network, not two chains.
