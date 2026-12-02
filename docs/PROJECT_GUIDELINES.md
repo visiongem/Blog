@@ -10,7 +10,16 @@ Inspect current tracked configuration for facts: `hugo.toml`, `archetypes/defaul
 
 Use lowercase English hyphenated filenames for new posts. Preserve historical paths, filename case, explicit slugs, URLs, and aliases. New posts use the existing YAML archetype and remain drafts until publication is requested. Keep dates in Asia/Shanghai with an explicit `+08:00` offset. Preserve existing publication dates during maintenance.
 
-Maintain manuscripts in `content/posts/` and `wechat/` as appropriate. Pair existing platform versions by article identity. Preserve platform edits; create another version only when requested. Do not assume a WeChat exporter or API publisher exists.
+Maintain manuscripts in `content/posts/` and `wechat/` as appropriate:
+
+- **Single-source technical/knowledge posts:** Maintain new shared blog/WeChat articles in `content/posts/` and generate WeChat-ready output via `python3 scripts/export_wechat.py <post.md>` (auto-applies the `blueMountain` / 前端之巅同款 theme for code/technical categories and `cuteGreen` / 萌绿 for other categories).
+- **WeChat-only originals:** Maintain first-person narratives, holiday essays, and WeChat image posts (公众号贴图) directly under `wechat/` subdirectories without requiring a blog counterpart.
+- **Existing paired versions:** When both `content/posts/` and `wechat/` already hold versions of the same article, pair them by article identity and preserve manual platform edits. Do not assume an automatic WeChat draft-box API publisher exists.
+
+Directory boundaries:
+- `docs/` holds permanent project guidelines and workflow rules only. Do not store per-article image prompts, research notes, or WeChat image-post drafts in `docs/`.
+- `research/` holds reusable per-article research notes and image prompts worth keeping in Git.
+- `output/` and `.playwright-mcp/` are gitignored local working outputs (generated images, WeChat exports, browser artifacts).
 
 Use a clear title, a useful opening explanation, and descriptive image alt text. Explain technical terms for beginners. Source technical claims when checking accuracy. Keep platform reference formatting separate from factual content.
 
@@ -38,7 +47,7 @@ Hugo version is pinned in the workflow. Change it deliberately and run productio
 
 ## Validation and delivery
 
-Build production and drafts into separate clean temporary directories, then run `python3 scripts/preserve_feeds.py <output-directory>` and `python3 scripts/check_site.py <output-directory>` on each. The feed step copies current canonical RSS feeds to retired taxonomy feed URLs; maintain its mapping alongside taxonomy aliases. The checker covers required output files, root-relative same-site links, and accidental draft-only topic targets. It does not validate external websites, image delivery, article accuracy, or WeChat formatting. Verify image URLs using IMAGE_PUBLISHING.md.
+Run `bash scripts/validate_blog.sh` after changes to Hugo content or site configuration. It builds production and drafts into separate clean temporary directories, runs `python3 scripts/preserve_feeds.py <output-directory>` and `python3 scripts/check_site.py <output-directory>` on each, and finishes with `git diff --check`. The feed step copies current canonical RSS feeds to retired taxonomy feed URLs; maintain its mapping alongside taxonomy aliases. The checker covers required output files, root-relative same-site links, and accidental draft-only topic targets. It does not validate external websites, image delivery, article accuracy, or WeChat formatting. Verify image URLs using IMAGE_PUBLISHING.md.
 
 Review `git diff --check`, changed paths, and the staged diff before committing. Stage explicit paths. Preserve unrelated staged or unstaged edits. For an already dirty checkout, use an isolated checkout based on the current remote branch; reconcile completed changes without overwriting unrelated work.
 

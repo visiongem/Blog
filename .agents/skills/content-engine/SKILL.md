@@ -22,4 +22,4 @@ Create only the requested versions. A single article may serve multiple platform
 
 Read docs/IMAGE_PUBLISHING.md for image work. Keep canonical BlogImages URLs in manuscripts. A platform export may substitute uploaded platform copies without replacing the source asset. Cover crops must retain the essential subject and text.
 
-No automatic WeChat draft publisher or single-source exporter is assumed to exist. Delivering an adapted manuscript does not imply it was uploaded or published. Report the files prepared, meaningful changes, references, and any manual editor verification still needed.
+For converting a blog post in `content/posts/` to a WeChat-ready package (clean Markdown + styled HTML preview), use `python3 scripts/export_wechat.py <post.md>` (auto-selects `blueMountain` / 前端之巅同款 for code/technical posts and `cuteGreen` / 萌绿 for other categories). No automatic WeChat draft-box API publisher is assumed to exist. Delivering an adapted manuscript or export does not imply it was uploaded or published. Report the files prepared, meaningful changes, references, and any manual editor verification still needed.

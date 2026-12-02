@@ -8,16 +8,18 @@ Respond to the user in Chinese. Keep canonical project rules and new asset paths
 
 ## Manuscripts and editing
 
-- Blog articles live in `content/posts/`; WeChat manuscripts live in `wechat/`, including its existing subdirectories. Identify the intended file from the user's request and current content before editing.
+- Blog articles live in `content/posts/`; WeChat-only originals (narratives, holidays, image posts) live in `wechat/`, including its subdirectories. Identify the intended file from the user's request and current content before editing.
+- For new shared technical/knowledge articles, maintain `content/posts/` as the single source of truth and export WeChat-ready output via `python3 scripts/export_wechat.py <post.md>` (auto-applies `blueMountain` / 前端之巅同款 for code/technical categories and `cuteGreen` / 萌绿 for other categories).
 - Preserve existing file locations and platform-specific edits. A WeChat-only article does not require a blog counterpart, and an image task does not require duplicating an article.
-- When both versions exist, identify the pair by content and article identity, not only by matching filenames. Synchronize the requested shared changes while preserving each platform's formatting.
+- When both versions already exist, identify the pair by content and article identity, not only by matching filenames. Synchronize the requested shared changes while preserving each platform's formatting.
+- Keep `docs/` strictly for permanent project guidelines. Place reusable per-article research notes and image prompts in `research/`; local temporary exports and generated images go in gitignored `output/`.
 - Write beginner-friendly Chinese with concrete explanations. Verify technical claims against primary sources when reviewing accuracy; distinguish examples from actual events and facts from assumptions.
 - Preserve blog frontmatter and existing cover fields. Keep WeChat manuscripts suitable for copying into the editor; ordinary Markdown external links must not be described as guaranteed clickable there. Use numbered references with full URLs when providing references for manual WeChat copying.
 - Preserve the current draft/publication state unless the user requests a change. Read [docs/PROJECT_GUIDELINES.md](docs/PROJECT_GUIDELINES.md) for content, taxonomy, stable URLs, theme maintenance, and build conventions.
 
 ## Writing skills
 
-Before drafting, reviewing, polishing, or adapting an article or its title, read [docs/WRITING_SKILLS.md](docs/WRITING_SKILLS.md) and load the skill files selected for that task. Canonical project skills live in `.agents/skills/`. For conflicting prose-style guidance, the project [stop-slop skill](.agents/skills/stop-slop/SKILL.md) takes precedence; preserve factual accuracy and executable syntax. Read the project file explicitly if a global skill shares its name.
+Before drafting, reviewing, polishing, or adapting an article or its title, read [docs/WRITING_SKILLS.md](docs/WRITING_SKILLS.md) and load the skill files selected for that task. Canonical project skills live in `.agents/skills/`. For conflicting prose-style guidance on technical/general articles, the project [stop-slop skill](.agents/skills/stop-slop/SKILL.md) (with `references/zh-patterns.md` for Chinese) takes precedence; for WeChat first-person narratives (自述文 / 人生百态), [writing-wechat-narrative](.agents/skills/writing-wechat-narrative/SKILL.md) owns cadence and metrics while keeping `stop-slop` specificity principles. Preserve factual accuracy and executable syntax. Read the project file explicitly if a global skill shares its name.
 
 ## Required image workflow
 
@@ -32,6 +34,6 @@ For image creation, upload, replacement, or link insertion in **either blog or W
 
 ## Validation and publication
 
-Review the scoped diff and preserve unrelated staged and unstaged user work. After changes to Hugo article content, run a draft build into a temporary output directory. For WeChat-only edits, check image references and copy-ready formatting; a Hugo build does not validate WeChat manuscripts.
+Review the scoped diff and preserve unrelated staged and unstaged user work. After changes to Hugo article content, run `bash scripts/validate_blog.sh` (builds production and draft sites into temporary directories and runs feed preservation, site checks, and `git diff --check`). For WeChat-only edits, check image references and copy-ready formatting; a Hugo build does not validate WeChat manuscripts.
 
 Uploading requested images and updating manuscript references does not by itself authorize pushing the Blog repository or publishing to WeChat. A push to this blog's `master` triggers site deployment. Keep credentials outside manuscripts and repository files, and report separately what was edited locally, uploaded, verified, and published.

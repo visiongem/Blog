@@ -61,7 +61,7 @@ Below 35/50: revise.
 
 ## Examples
 
-See [references/examples.md](references/examples.md) for before/after transformations.
+See [references/examples.md](references/examples.md) for before/after transformations. For Chinese articles, also check [references/zh-patterns.md](references/zh-patterns.md).
 
 ## License
 
