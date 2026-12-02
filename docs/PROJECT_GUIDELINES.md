@@ -12,9 +12,9 @@ Use lowercase English hyphenated filenames for new posts. Preserve historical pa
 
 Maintain manuscripts in `content/posts/` and `wechat/` as appropriate:
 
-- **Single-source technical/knowledge posts:** Maintain new shared blog/WeChat articles in `content/posts/` and generate WeChat-ready output via `python3 scripts/export_wechat.py <post.md>` (auto-applies the `blueMountain` / 前端之巅同款 theme for code/technical categories and `cuteGreen` / 萌绿 for other categories).
+- **Single-source technical/knowledge posts:** Maintain new shared blog/WeChat articles in `content/posts/` and generate WeChat-ready output via `python3 scripts/export_wechat.py <post.md>` (auto-applies the `blueMountain` / 前端之巅同款 theme for code/technical categories and `cuteGreen` / 萌绿 for other categories; blockchain explainers use `cuteGreen` per `research/series/blockchain.md`). When explicitly asked to push to the WeChat Draft Box, run `python3 scripts/publish_wechat_draft.py <post.md>` (reads credentials from macOS Keychain service `妮K妮K妮-公众号-AppSecret` without storing or printing secrets, uploads images to WeChat media endpoints, creates a `news` draft, verifies via `/draft/get`, and records a local receipt under gitignored `output/`).
 - **WeChat-only originals:** Maintain first-person narratives, holiday essays, and WeChat image posts (公众号贴图) directly under `wechat/` subdirectories without requiring a blog counterpart.
-- **Existing paired versions:** When both `content/posts/` and `wechat/` already hold versions of the same article, pair them by article identity and preserve manual platform edits. Do not assume an automatic WeChat draft-box API publisher exists.
+- **Existing paired versions:** When both `content/posts/` and `wechat/` already hold versions of the same article, pair them by article identity and preserve manual platform edits. Creating a draft in WeChat Draft Box never authorizes broadcasting or publishing it.
 
 Directory boundaries:
 - `docs/` holds permanent project guidelines and workflow rules only. Do not store per-article image prompts, research notes, or WeChat image-post drafts in `docs/`.

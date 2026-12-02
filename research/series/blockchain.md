@@ -28,7 +28,7 @@
   - 结尾：给出 3 条以内普通人能直接对照执行的安全核对习惯，并附简洁风险提示。
 - **配图规范**：流程示意图、角色关系图（用户 / 交易所 / 钱包 / 合约）优先直观易懂，图床路径遵循 `BlogImages` 规则。
 
-## 4. 已发篇目与衔接表（23 篇）
+## 4. 已发篇目与衔接表（26 篇）
 
 | # | 文件 | 子脉络 | 标题 |
 | --- | --- | --- | --- |
@@ -55,3 +55,10 @@
 | 21 | `content/posts/wallet-signature.md` | 钱包与 USDT 实务 | 钱包每次都让我“签名”，我到底签了什么？ |
 | 22 | `content/posts/wallet-address-generation.md` | 钱包与 USDT 实务 | 钱包不用注册就能创建，别人不会和我生成同一个地址吗？ |
 | 23 | `content/posts/wallet-address-privacy.md` | 钱包与 USDT 实务 | 知道你的钱包地址，就能查到你有多少钱吗？ |
+| 24 | `content/posts/exchange-deposit-sweep-architecture.md` | 交易所内部机制 | 往交易所充了币，提现时为什么不是从我那个地址发出来的？ |
+| 25 | `content/posts/hardware-wallet-signing-blind-signing.md` | 钱包与冷钱包进阶 | 硬件冷钱包号称「私钥永不触网」，它是怎么完成转账签名的？ |
+| 26 | `content/posts/bitcoin-mining-pow-explained.md` | 挖矿、矿池与共识 | 比特币「挖矿」到底在算什么？自己买台矿机为什么几乎挖不到币？ |
+
+## 5. 后续补齐路线图
+
+完整 19 篇补齐计划与穿插发布节拍见 `research/blockchain-roadmap.md`（第一批 3 篇已于 2026-12-02 发布）。
