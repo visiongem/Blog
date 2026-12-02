@@ -15,6 +15,7 @@ Preserve technical correctness, necessary factual qualifications, code, URLs, qu
 
 | Task | Read before doing the work |
 | --- | --- |
+| Draft or revise a series / WeChat collection article | Read the matching series brief in `research/series/<slug>.md` (or `wechat/<subdir>/AGENTS.md` for WeChat-only collections) first, then load the genre skills below |
 | Draft or substantively rewrite a technical/general article | [article-writing](../.agents/skills/article-writing/SKILL.md), then [stop-slop](../.agents/skills/stop-slop/SKILL.md) (and `references/zh-patterns.md` for Chinese) |
 | Draft or revise a WeChat first-person narrative (自述文 / 人生百态) | [writing-wechat-narrative](../.agents/skills/writing-wechat-narrative/SKILL.md), keeping `stop-slop` specificity principles |
 | Check article accuracy and beginner readability | [article-writing](../.agents/skills/article-writing/SKILL.md) for evidence checks and [stop-slop](../.agents/skills/stop-slop/SKILL.md) for language |
