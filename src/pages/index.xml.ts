@@ -9,6 +9,7 @@ export async function GET(context: APIContext) {
     title: SITE.title,
     description: SITE.description,
     site: `${context.site?.toString().replace(/\/$/, '') || SITE.siteUrl}${SITE.base}/`,
+    stylesheet: `${SITE.base}/rss-style.xsl`,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date || new Date(0),

@@ -18,6 +18,7 @@ export async function GET(context: APIContext) {
     title: `#${item.name} · ${SITE.title}`,
     description: `${SITE.title}「#${item.name}」标签文章订阅`,
     site: `${context.site?.toString().replace(/\/$/, '') || SITE.siteUrl}${SITE.base}/`,
+    stylesheet: `${SITE.base}/rss-style.xsl`,
     items: item.posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date || new Date(0),

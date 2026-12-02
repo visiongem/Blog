@@ -10,6 +10,7 @@ export async function GET(context: APIContext) {
     title: `分类 · ${SITE.title}`,
     description: `${SITE.title} 全部分类`,
     site: `${context.site?.toString().replace(/\/$/, '') || SITE.siteUrl}${SITE.base}/`,
+    stylesheet: `${SITE.base}/rss-style.xsl`,
     items: categories.map((cat) => ({
       title: cat.name,
       pubDate: cat.posts[0]?.data.date || new Date(),

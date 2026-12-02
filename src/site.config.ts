@@ -10,9 +10,9 @@ export const SITE = {
   githubUrl: 'https://github.com/visiongem',
   editBaseUrl: 'https://github.com/visiongem/Blog/tree/master/content/posts/',
   wechat: {
-    name: 'Yane 技术笔记',
+    name: '妮K妮K妮',
     description: '同步发布 Android / Kotlin、区块链安全科普与 AI 工程实践长文。',
-    qrImage: '', // 可随时填入公开二维码图片 URL，留空时展示简洁提示卡片
+    qrImage: '',
   },
   nav: [
     { label: '首页', href: '/' },
