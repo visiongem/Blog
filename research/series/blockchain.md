@@ -28,7 +28,7 @@
   - 结尾：给出 3 条以内普通人能直接对照执行的安全核对习惯，并附简洁风险提示。
 - **配图规范**：流程示意图、角色关系图（用户 / 交易所 / 钱包 / 合约）优先直观易懂，图床路径遵循 `BlogImages` 规则。
 
-## 4. 已发篇目与衔接表（26 篇）
+## 4. 已发篇目与衔接表（29 篇）
 
 | # | 文件 | 子脉络 | 标题 |
 | --- | --- | --- | --- |
@@ -58,7 +58,10 @@
 | 24 | `content/posts/exchange-deposit-sweep-architecture.md` | 交易所内部机制 | 往交易所充了币，提现时为什么不是从我那个地址发出来的？ |
 | 25 | `content/posts/hardware-wallet-signing-blind-signing.md` | 钱包与冷钱包进阶 | 硬件冷钱包号称「私钥永不触网」，它是怎么完成转账签名的？ |
 | 26 | `content/posts/bitcoin-mining-pow-explained.md` | 挖矿、矿池与共识 | 比特币「挖矿」到底在算什么？自己买台矿机为什么几乎挖不到币？ |
+| 27 | `content/posts/exchange-orderbook-vs-amm.md` | 交易所内部机制 | 在交易所挂单买卖，价格到底是谁定出来的？订单簿 vs 链上池子 |
+| 28 | `content/posts/hd-wallet-derivation-path.md` | 钱包与冷钱包进阶 | 为什么同一组 12 个助记词，能同时管比特币、以太坊和波场几十条链？ |
+| 29 | `content/posts/mining-pool-payout-mechanism.md` | 挖矿、矿池与共识 | 几万台矿机一起进矿池挖矿，怎么分钱才不怕有人「划水」或作弊？ |
 
 ## 5. 后续补齐路线图
 
-完整 19 篇补齐计划与穿插发布节拍见 `research/blockchain-roadmap.md`（第一批 3 篇已于 2026-12-02 发布）。
+完整 19 篇补齐计划与穿插发布节拍见 `research/blockchain-roadmap.md`（第 1 批 3 篇已于 2026-12-02 发布；第 2 批 3 篇已于 2026-12-06 发布）。

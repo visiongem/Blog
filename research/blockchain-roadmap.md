@@ -8,7 +8,7 @@
 | 编号 | 优先级 | 建议文件 | 建议标题 | 核心机制 | 衔接旧文 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
 | A1 | P0 | `content/posts/exchange-deposit-sweep-architecture.md` | 往交易所充了币，提现时为什么不是从我那个地址发出来的？ | 热/温/冷钱包三层架构、充值地址分配与资金归集（Sweep）、内部数据库记账、站内互转零手续费原理 | `exchange-vs-self-custody.md` | 已发布（2026-12-02） |
-| A2 | P0 | `content/posts/exchange-orderbook-vs-amm.md` | 在交易所挂单买卖，价格到底是谁定出来的？订单簿 vs 链上池子 | 撮合引擎、Order Book 买一卖一、Maker/Taker、市价单滑点与盘口深度，对比链上 AMM | `wallet-swap-liquidity-pool.md` | 待写（第 2 批） |
+| A2 | P0 | `content/posts/exchange-orderbook-vs-amm.md` | 在交易所挂单买卖，价格到底是谁定出来的？订单簿 vs 链上池子 | 撮合引擎、Order Book 买一卖一、Maker/Taker、市价单滑点与盘口深度，对比链上 AMM | `wallet-swap-liquidity-pool.md` | 已发布（2026-12-06） |
 | A3 | P1 | `content/posts/exchange-deposit-memo-tag.md` | 转账只漏填了一个 Memo / Tag，币为什么就「掉进黑洞」了？ | 共享充值地址架构（XRP/TON 等）、Memo/Tag 自动入账分账原理、链上成功但平台无法归属的排查边界 | `usdt-deposit-pending.md` | 待写（第 4 批） |
 | A4 | P1 | `content/posts/exchange-proof-of-reserves.md` | 交易所怎么证明没挪用用户的钱？聊聊「储备金证明（PoR）」和它的盲区 | Merkle Tree 资产自证、为何只看链上资产快照不够（负债隐匿、瞬时借币）、挤兑触发路径 | `exchange-vs-self-custody.md` | 待写（第 4 批） |
 | A5 | P2 | `content/posts/onchain-kyt-risk-tracing.md` | 链上的钱都长一样，平台是怎么判断一笔 USDT「干不干净」的？ | 链上 KYT 追踪原理、地址标签库、多跳交易图谱与混币关联告警（纯技术科普） | `wallet-address-privacy.md` | 待写（第 5 批） |
@@ -18,7 +18,7 @@
 | 编号 | 优先级 | 建议文件 | 建议标题 | 核心机制 | 衔接旧文 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
 | B1 | P0 | `content/posts/bitcoin-mining-pow-explained.md` | 比特币「挖矿」到底在算什么？自己买台矿机为什么几乎挖不到币？ | PoW 工作量证明、SHA-256 哈希猜数（Nonce）、2016 区块难度调节、出块奖励与减半、单机算力概率直觉 | `block_account.md` | 已发布（2026-12-02） |
-| B2 | P0 | `content/posts/mining-pool-payout-mechanism.md` | 几万台矿机一起进矿池挖矿，怎么分钱才不怕有人「划水」或作弊？ | 矿池架构、低难度 Share 工作量证明、PPS/PPLNS/FPPS 分账差异、算力集中与 51% 攻击边界 | 紧接 B1 | 待写（第 2 批） |
+| B2 | P0 | `content/posts/mining-pool-payout-mechanism.md` | 几万台矿机一起进矿池挖矿，怎么分钱才不怕有人「划水」或作弊？ | 矿池架构、低难度 Share 工作量证明、PPS/PPLNS/FPPS 分账差异、算力集中与 51% 攻击边界 | 紧接 B1 | 已发布（2026-12-06） |
 | B3 | P1 | `content/posts/mempool-speedup-cancel-tx.md` | 链上转账一直卡在「确认中」，点「加速」或「取消」背后发生了什么？ | Mempool 排队、交易 Nonce 阻塞、Gas 竞价（EIP-1559）、同 Nonce 更高 Gas 覆写（RBF） | `usdt-gas.md` | 待写（第 3 批） |
 | B4 | P1 | `content/posts/pow-vs-pos-staking.md` | 以太坊为什么不再「挖矿」了？PoW 和 PoS 质押（Staking）差在哪？ | 算力竞争 vs 权益质押、验证者出块与投票、质押收益来源、罚没（Slashing）与退出队列 | 紧接 B1/B2 | 待写（第 3 批） |
 | B5 | P2 | `content/posts/block-confirmations-fork-reorg.md` | 为什么往交易所充币，非要等 6 个或 12 个「区块确认」才入账？ | 确认数含义、分叉（Fork）、孤块与链重组（Reorg）、双花成本、软硬分叉区别 | `usdt-deposit-pending.md` | 待写（第 5 批） |
@@ -28,7 +28,7 @@
 | 编号 | 优先级 | 建议文件 | 建议标题 | 核心机制 | 衔接旧文 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
 | C1 | P0 | `content/posts/hardware-wallet-signing-blind-signing.md` | 硬件冷钱包号称「私钥永不触网」，它是怎么完成转账签名的？ | 安全芯片（SE）物理隔离、离线签名流程（USB/蓝牙/二维码气隙传输）、盲签（Blind Signing）与供应链风险 | `hot-cold-wallet.md`、`wallet-signature.md` | 已发布（2026-12-02） |
-| C2 | P0 | `content/posts/hd-wallet-derivation-path.md` | 为什么同一组 12 个助记词，能同时管比特币、以太坊和波场几十条链？ | HD 分层确定性钱包（BIP-39/32/44）、派生路径与多链地址格式、选错派生路径导致恢复余额为 0 | `usdt-wallet-recovery.md` | 待写（第 2 批） |
+| C2 | P0 | `content/posts/hd-wallet-derivation-path.md` | 为什么同一组 12 个助记词，能同时管比特币、以太坊和波场几十条链？ | HD 分层确定性钱包（BIP-39/32/44）、派生路径与多链地址格式、选错派生路径导致恢复余额为 0 | `usdt-wallet-recovery.md` | 已发布（2026-12-06） |
 | C3 | P1 | `content/posts/multisig-mpc-aa-wallet.md` | 多签钱包、MPC 钱包、无助记词钱包：不想背 12 个单词，哪种更靠谱？ | 链上多签（M-of-N）vs 链下 MPC vs 账户抽象（AA / ERC-4337）、Passkey/社交恢复与 Gas 代付 | `mpc-wallet.md` | 待写（第 4 批） |
 | C4 | P2 | `content/posts/seed-phrase-backup-passphrase.md` | 助记词抄纸上、截屏存网盘，还是加「第 25 个词」？5 种常见备份翻车方式 | Passphrase（隐藏钱包/诱饵钱包）、OCR 截屏窃取/剪贴板木马/假钱包包、物理容灾权衡 | `usdt-wallet-recovery.md` | 待写（第 5 批） |
 
