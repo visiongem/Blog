@@ -13,7 +13,7 @@
 /* 一级标题 */
 #nice h1 {
   text-align:center;
-  background-image: 	url(http://img.xiaogangzai.cn/title_h1.png); 
+  background-image: url(https://files.mdnice.com/koala-1.png);
   background-position: center top;
   background-repeat: no-repeat;
   background-size: 75px;
@@ -35,13 +35,13 @@
 #nice h2 {
   display:block;
   text-align:center;
-  background-image: 	url(http://img.xiaogangzai.cn/title.png); 
+  background-image: url(https://files.mdnice.com/koala-2.png);
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-size: 50px;
+  background-size: 63px;
   margin-top: 1em;
   margin-bottom: 10px;
 }
@@ -68,7 +68,7 @@
 /* 三级标题 */
 #nice h3:before {
   content: "";
-  background-image:url(http://img.xiaogangzai.cn/title_h2.png);
+  background-image: url(https://files.mdnice.com/koala-3.png);
   background-size:100% 100%;
   background-repeat:no-repeat;
   display: inline-block;

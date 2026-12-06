@@ -3,10 +3,12 @@
 
 Reads credentials securely from environment variables or macOS Keychain
 (service: 妮K妮K妮-公众号-AppSecret), renders WeChat-compatible inline-styled HTML
-reusing scripts/export_wechat.py, uploads body images via /media/uploadimg and cover
-via /material/add_material, creates a draft via /draft/add, and verifies via /draft/get.
+matching mdnice's official cuteGreen (萌绿) and blueMountain (前端之巅同款) themes—including
+the koala / mountain heading decorations uploaded to WeChat's mmbiz.qpic.cn image host—
+uploads body images via /media/uploadimg and cover via /material/add_material, creates
+(or updates with --update) a draft via /draft/add (/draft/update), and verifies via /draft/get.
 
-This script ONLY creates drafts; it never publishes or broadcasts articles.
+This script ONLY creates or updates drafts; it never publishes or broadcasts articles.
 """
 import argparse
 import html as html_lib
@@ -35,49 +37,126 @@ DEFAULT_KEYCHAIN_SERVICE = "妮K妮K妮-公众号-AppSecret"
 DEFAULT_AUTHOR = "妮K妮K妮"
 APP_ID_RE = re.compile(r"wx[0-9a-fA-F]{16}")
 DIRECT_OPENER = build_opener(ProxyHandler({}))
+THEME_ASSETS_DIR = SCRIPT_DIR / "wechat_themes" / "assets"
+
+MDNICE_FONT_FAMILY = (
+    "Optima-Regular, Optima, PingFangSC-light, PingFangTC-light, "
+    "&quot;PingFang SC&quot;, Cambria, Cochin, Georgia, Times, &quot;Times New Roman&quot;, serif"
+)
+
+THEME_ICON_SPECS: Dict[str, Dict[str, Tuple[str, str]]] = {
+    "cuteGreen": {
+        "h1": ("koala-h1.png", "https://files.mdnice.com/koala-1.png"),
+        "h2": ("koala-h2.png", "https://files.mdnice.com/koala-2.png"),
+        "h3": ("koala-h3.png", "https://files.mdnice.com/koala-3.png"),
+    },
+    "blueMountain": {
+        "h1": ("mountain-h2.png", "https://files.mdnice.com/mountain_2.png"),
+        "h2": ("mountain-h2.png", "https://files.mdnice.com/mountain_2.png"),
+        "h3": ("mountain-h3.png", "https://files.mdnice.com/mountain_1.png"),
+    },
+}
 
 THEME_STYLES: Dict[str, Dict[str, str]] = {
     "cuteGreen": {
-        "section": 'font-size:16px;color:#333333;padding:0 8px;line-height:1.75;letter-spacing:0.03em;word-break:break-word;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;',
-        "p": "font-size:15px;padding-top:6px;padding-bottom:6px;margin:0 0 10px 0;line-height:1.8;color:#333333;",
-        "h2": "margin:28px 0 14px 0;padding:4px 0 4px 12px;border-left:4px solid #35b378;font-size:18px;font-weight:bold;color:#1e242b;line-height:1.5;background-color:#f2fbf7;",
-        "h3": "margin:20px 0 10px 0;font-size:16px;font-weight:bold;color:#1d8a6e;line-height:1.5;",
-        "ul": "margin:10px 0 14px 0;padding-left:22px;color:#333333;font-size:15px;line-height:1.8;",
-        "ol": "margin:10px 0 14px 0;padding-left:22px;color:#333333;font-size:15px;line-height:1.8;",
-        "li": "margin:6px 0;line-height:1.8;color:#333333;font-size:15px;",
-        "blockquote": "margin:14px 0;padding:10px 14px;border-left:4px solid #35b378;background-color:#f4fbf7;color:#4a5568;font-size:14px;line-height:1.7;",
-        "strong": "color:#1d8a6e;font-weight:bold;",
-        "em": "color:#666666;font-style:italic;font-size:14px;",
-        "code": "font-family:Menlo,Consolas,monospace;font-size:13px;background-color:#eef7f3;color:#1d8a6e;padding:2px 5px;border-radius:3px;",
-        "pre": "background-color:#f6f8fa;padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.6;margin:14px 0;",
-        "hr": "border:none;border-top:1px solid #d9ebe2;margin:22px 0;",
-        "table": "width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;line-height:1.6;",
-        "th": "border:1px solid #cde5da;background-color:#eaf7f1;color:#1e242b;font-weight:bold;padding:8px 10px;text-align:left;",
-        "td": "border:1px solid #d9ebe2;padding:8px 10px;color:#333333;text-align:left;",
-        "figure": "margin:18px 0;text-align:center;",
-        "img": "max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto;",
-        "figcaption": "margin-top:8px;font-size:13px;color:#888888;text-align:center;line-height:1.5;",
+        "section": (
+            f"padding-right: 10px;padding-left: 10px;word-break: break-word;overflow-wrap: break-word;"
+            f"text-align: left;font-family: {MDNICE_FONT_FAMILY};"
+            "line-height: 1.6;letter-spacing: 0.034em;color: rgb(63, 63, 63);font-size: 16px;"
+        ),
+        "p": "font-size: 16px;padding-top: 1em;padding-bottom: 8px;margin: 0;line-height: 1.75em;color: rgb(74, 74, 74);",
+        "h1": (
+            "display: block;font-weight: bold;color: black;font-size: 24px;text-align: center;"
+            "background-image: url(&quot;__H1_ICON__&quot;);background-position: center top;"
+            "background-repeat: no-repeat;background-size: 75px;line-height: 95px;"
+            "margin-top: 38px;margin-bottom: 10px;"
+        ),
+        "h1_content": "font-size: 20px;font-weight: bold;color: #48b378;border-bottom: 2px solid #2e7950;",
+        "h2": (
+            "display: block;font-weight: bold;color: black;font-size: 22px;text-align: center;"
+            "background-image: url(&quot;__H2_ICON__&quot;);background-position: center center;"
+            "background-repeat: no-repeat;background-size: 63px;"
+            "margin-top: 30px;margin-bottom: 10px;"
+        ),
+        "h2_content": (
+            "text-align: center;display: inline-block;height: 38px;line-height: 42px;"
+            "color: #48b378;margin-top: 38px;font-size: 18px;font-weight: bold;margin-bottom: 10px;"
+        ),
+        "h3": "margin-top: 1.2em;margin-bottom: 15px;font-weight: bold;color: black;font-size: 20px;",
+        "h3_icon": (
+            "background-image: url(&quot;__H3_ICON__&quot;);background-size: 100% 100%;"
+            "background-repeat: no-repeat;display: inline-block;width: 16px;height: 15px;"
+            "line-height: 15px;margin-bottom: -1px;"
+        ),
+        "h3_content": "font-size: 17px;font-weight: bold;display: inline-block;margin-left: 8px;color: #48b378;",
+        "ul": "margin-top: 8px;margin-bottom: 8px;padding-left: 25px;color: rgb(74, 74, 74);list-style-type: disc;font-size: 16px;line-height: 1.75em;",
+        "ol": "margin-top: 8px;margin-bottom: 8px;padding-left: 25px;color: rgb(74, 74, 74);list-style-type: decimal;font-size: 16px;line-height: 1.75em;",
+        "li": "margin-top: 5px;margin-bottom: 5px;line-height: 1.75em;color: rgb(74, 74, 74);font-size: 16px;",
+        "li_section": "margin-top: 5px;margin-bottom: 5px;line-height: 26px;text-align: left;color: rgb(74, 74, 74);font-weight: 500;",
+        "blockquote": "display: block;padding: 15px 20px;line-height: 27px;background-color: #FBF9FD;border-left: 3px solid #35b378;margin: 20px 0;",
+        "blockquote_p": "padding: 0;margin: 0;font-size: 15px;color: rgb(89, 89, 89);line-height: 27px;",
+        "strong": "font-weight: bold;line-height: 1.75em;color: rgb(74, 74, 74);",
+        "em": "font-style: italic;color: rgb(89, 89, 89);font-size: 15px;",
+        "code": "font-size: 14px;padding: 2px 4px;border-radius: 4px;margin: 0 2px;color: #28ca71;background-color: rgba(27, 31, 35, 0.05);font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;word-break: break-all;",
+        "pre": "margin-top: 10px;margin-bottom: 10px;padding: 12px 14px;background-color: #f6f8fa;border-radius: 4px;overflow-x: auto;font-size: 13px;line-height: 1.6;",
+        "pre_code": "font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;font-size: 13px;color: rgb(63, 63, 63);background-color: transparent;padding: 0;margin: 0;",
+        "hr": "height: 1px;padding: 0;border: none;text-align: center;margin: 16px 0;background-image: linear-gradient(to right, rgba(93, 186, 133, 0), rgba(93, 186, 133, 0.75), rgba(93, 186, 133, 0));",
+        "table": "display: table;width: 100%;border-collapse: collapse;margin: 14px 0;text-align: left;font-size: 14px;",
+        "th": "font-size: 14px;border: 1px solid #ccc;padding: 6px 10px;text-align: left;font-weight: bold;background-color: #f0f0f0;color: rgb(63, 63, 63);",
+        "td": "font-size: 14px;border: 1px solid #ccc;padding: 6px 10px;text-align: left;color: rgb(74, 74, 74);",
+        "figure": "margin: 14px 0 20px 0;text-align: center;",
+        "img": "display: block;margin: 0 auto 10px auto;max-width: 100%;height: auto;border-radius: 4px;",
+        "figcaption": "display: block;margin-top: 5px;text-align: center;color: #888888;font-size: 12px;font-family: PingFangSC-Light, sans-serif;",
     },
     "blueMountain": {
-        "section": 'font-size:16px;color:#2b2b2b;padding:0 8px;line-height:1.75;letter-spacing:0.03em;word-break:break-word;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;',
-        "p": "font-size:15px;padding-top:6px;padding-bottom:6px;margin:0 0 10px 0;line-height:1.8;color:#2b2b2b;",
-        "h2": "margin:28px 0 14px 0;padding:4px 0 4px 12px;border-left:4px solid #2b6cb0;font-size:18px;font-weight:bold;color:#1a365d;line-height:1.5;background-color:#ebf4ff;",
-        "h3": "margin:20px 0 10px 0;font-size:16px;font-weight:bold;color:#2b6cb0;line-height:1.5;",
-        "ul": "margin:10px 0 14px 0;padding-left:22px;color:#2b2b2b;font-size:15px;line-height:1.8;",
-        "ol": "margin:10px 0 14px 0;padding-left:22px;color:#2b2b2b;font-size:15px;line-height:1.8;",
-        "li": "margin:6px 0;line-height:1.8;color:#2b2b2b;font-size:15px;",
-        "blockquote": "margin:14px 0;padding:10px 14px;border-left:4px solid #2b6cb0;background-color:#f0f6fc;color:#4a5568;font-size:14px;line-height:1.7;",
-        "strong": "color:#2b6cb0;font-weight:bold;",
-        "em": "color:#666666;font-style:italic;font-size:14px;",
-        "code": "font-family:Menlo,Consolas,monospace;font-size:13px;background-color:#edf2f7;color:#c53030;padding:2px 5px;border-radius:3px;",
-        "pre": "background-color:#f6f8fa;padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.6;margin:14px 0;",
-        "hr": "border:none;border-top:1px solid #cbd5e0;margin:22px 0;",
-        "table": "width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;line-height:1.6;",
-        "th": "border:1px solid #bee3f8;background-color:#ebf8ff;color:#1a365d;font-weight:bold;padding:8px 10px;text-align:left;",
-        "td": "border:1px solid #cbd5e0;padding:8px 10px;color:#2b2b2b;text-align:left;",
-        "figure": "margin:18px 0;text-align:center;",
-        "img": "max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto;",
-        "figcaption": "margin-top:8px;font-size:13px;color:#718096;text-align:center;line-height:1.5;",
+        "section": (
+            f"padding-right: 10px;padding-left: 10px;word-break: break-word;overflow-wrap: break-word;"
+            f"text-align: left;font-family: {MDNICE_FONT_FAMILY};"
+            "line-height: 1.6;letter-spacing: 0.034em;color: rgb(63, 63, 63);font-size: 16px;"
+        ),
+        "p": "font-size: 16px;padding-top: 23px;padding-bottom: 8px;margin: 0;line-height: 1.75em;color: rgb(74, 74, 74);",
+        "h1": (
+            "display: block;font-weight: bold;color: black;font-size: 24px;text-align: center;"
+            "background-image: url(&quot;__H1_ICON__&quot;);background-position: center top;"
+            "background-repeat: no-repeat;background-size: 95px;line-height: 95px;"
+            "margin-top: 38px;margin-bottom: 10px;"
+        ),
+        "h1_content": "font-size: 20px;font-weight: bold;color: rgb(60, 112, 198);border-bottom: 2px solid #3C7076;",
+        "h2": (
+            "display: block;font-weight: bold;color: black;font-size: 22px;text-align: center;"
+            "background-image: url(&quot;__H2_ICON__&quot;);background-position: center center;"
+            "background-repeat: no-repeat;background-size: 63px;"
+            "margin-top: 38px;margin-bottom: 10px;"
+        ),
+        "h2_content": (
+            "text-align: center;display: inline-block;height: 38px;line-height: 42px;"
+            "color: rgb(60, 112, 198);margin-top: 38px;font-size: 18px;font-weight: bold;margin-bottom: 10px;"
+        ),
+        "h3": "margin-top: 30px;margin-bottom: 15px;font-weight: bold;color: black;font-size: 20px;",
+        "h3_icon": (
+            "background-image: url(&quot;__H3_ICON__&quot;);background-size: 15px 15px;"
+            "background-repeat: no-repeat;display: inline-block;width: 15px;height: 15px;"
+            "line-height: 15px;margin-bottom: -1px;"
+        ),
+        "h3_content": "font-size: 16px;font-weight: bold;display: inline-block;margin-left: 8px;color: rgb(60, 112, 198);",
+        "ul": "margin-top: 8px;margin-bottom: 8px;padding-left: 25px;color: rgb(74, 74, 74);list-style-type: disc;font-size: 16px;line-height: 1.75em;",
+        "ol": "margin-top: 8px;margin-bottom: 8px;padding-left: 25px;color: rgb(74, 74, 74);list-style-type: decimal;font-size: 16px;line-height: 1.75em;",
+        "li": "margin-top: 5px;margin-bottom: 5px;line-height: 1.75em;color: rgb(74, 74, 74);font-size: 16px;",
+        "li_section": "margin-top: 5px;margin-bottom: 5px;line-height: 26px;text-align: left;color: rgb(74, 74, 74);font-weight: 500;",
+        "blockquote": "display: block;padding: 15px 20px;line-height: 27px;background-color: rgb(239, 239, 239);border-left: none;margin: 20px 0;",
+        "blockquote_p": "padding: 0;margin: 0;font-size: 15px;color: rgb(89, 89, 89);line-height: 27px;",
+        "strong": "font-weight: bold;line-height: 1.75em;color: rgb(74, 74, 74);",
+        "em": "font-style: italic;color: rgb(89, 89, 89);font-size: 15px;",
+        "code": "font-size: 14px;padding: 2px 4px;border-radius: 4px;margin: 0 2px;color: rgb(60, 112, 198);background-color: rgba(27, 31, 35, 0.05);font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;word-break: break-all;",
+        "pre": "margin-top: 10px;margin-bottom: 10px;padding: 12px 14px;background-color: #f6f8fa;border-radius: 4px;overflow-x: auto;font-size: 13px;line-height: 1.6;",
+        "pre_code": "font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;font-size: 13px;color: rgb(63, 63, 63);background-color: transparent;padding: 0;margin: 0;",
+        "hr": "height: 1px;padding: 0;border: none;text-align: center;margin: 16px 0;background-image: linear-gradient(to right, rgba(60, 122, 198, 0), rgba(60, 122, 198, 0.75), rgba(60, 122, 198, 0));",
+        "table": "display: table;width: 100%;border-collapse: collapse;margin: 14px 0;text-align: left;font-size: 14px;",
+        "th": "font-size: 14px;border: 1px solid #ccc;padding: 6px 10px;text-align: left;font-weight: bold;background-color: #f0f0f0;color: rgb(63, 63, 63);",
+        "td": "font-size: 14px;border: 1px solid #ccc;padding: 6px 10px;text-align: left;color: rgb(74, 74, 74);",
+        "figure": "margin: 14px 0 20px 0;text-align: center;",
+        "img": "display: block;margin: 0 auto 10px auto;max-width: 100%;height: auto;border-radius: 4px;",
+        "figcaption": "display: block;margin-top: 5px;text-align: center;color: #888888;font-size: 12px;font-family: PingFangSC-Light, sans-serif;",
     },
 }
 
@@ -93,26 +172,104 @@ def resolve_theme(theme_arg: str, meta: Dict[str, object], body: str) -> str:
     return export_wechat.detect_theme("auto", meta, body)
 
 
-def render_inline_html(inner_html: str, theme_key: str) -> str:
+def render_inline_html(inner_html: str, theme_key: str, icon_urls: Dict[str, str]) -> str:
     styles = THEME_STYLES.get(theme_key, THEME_STYLES["cuteGreen"])
+    html_text = inner_html
+
+    # 1. Transform headings with exact mdnice DOM structure (including background & prefix icon spans).
+    h1_style = styles["h1"].replace("__H1_ICON__", icon_urls["h1"])
+    h2_style = styles["h2"].replace("__H2_ICON__", icon_urls["h2"])
+    h3_icon_style = styles["h3_icon"].replace("__H3_ICON__", icon_urls["h3"])
+
+    html_text = re.sub(
+        r'<h1><span class="prefix"></span><span class="content">(.*?)</span><span class="suffix"></span></h1>',
+        lambda m: (
+            f'<h1 data-tool="mdnice编辑器" style="{h1_style}">'
+            f'<span style="display: none;"></span>'
+            f'<span style="{styles["h1_content"]}">{m.group(1)}</span>'
+            f'<span style="display: none;"></span></h1>'
+        ),
+        html_text,
+        flags=re.S,
+    )
+    html_text = re.sub(
+        r'<h2><span class="prefix"></span><span class="content">(.*?)</span><span class="suffix"></span></h2>',
+        lambda m: (
+            f'<h2 data-tool="mdnice编辑器" style="{h2_style}">'
+            f'<span style="display: none;"></span>'
+            f'<span style="{styles["h2_content"]}">{m.group(1)}</span>'
+            f'<span style="display: none;"></span></h2>'
+        ),
+        html_text,
+        flags=re.S,
+    )
+    html_text = re.sub(
+        r'<h3><span class="prefix"></span><span class="content">(.*?)</span><span class="suffix"></span></h3>',
+        lambda m: (
+            f'<h3 data-tool="mdnice编辑器" style="{styles["h3"]}">'
+            f'<span style="{h3_icon_style}"></span>'
+            f'<span style="display: none;"></span>'
+            f'<span style="{styles["h3_content"]}">{m.group(1)}</span>'
+            f'<span style="display: none;"></span></h3>'
+        ),
+        html_text,
+        flags=re.S,
+    )
+
+    # Strip remaining prefix/suffix wrappers on h4-h6 if any
     html_text = re.sub(
         r'<span class="prefix"></span><span class="content">(.*?)</span><span class="suffix"></span>',
         r"\1",
-        inner_html,
+        html_text,
     )
+
+    # 2. Protect <pre><code> blocks so inline <code> styling does not override block code styling.
+    pre_tokens: List[str] = []
+
+    def hold_pre(m: re.Match) -> str:
+        code_inner = m.group(1)
+        rendered = (
+            f'<pre data-tool="mdnice编辑器" style="{styles["pre"]}">'
+            f'<code style="{styles["pre_code"]}">{code_inner}</code></pre>'
+        )
+        pre_tokens.append(rendered)
+        return f"\x00PRE{len(pre_tokens) - 1}\x00"
+
+    html_text = re.sub(r"<pre><code[^>]*>(.*?)</code></pre>", hold_pre, html_text, flags=re.S)
+
+    # 3. Style blockquotes and paragraphs inside blockquotes distinctly.
+    def style_blockquote(m: re.Match) -> str:
+        inner = re.sub(r"<p>", f'<p style="{styles["blockquote_p"]}">', m.group(1))
+        return f'<blockquote data-tool="mdnice编辑器" style="{styles["blockquote"]}">{inner}</blockquote>'
+
+    html_text = re.sub(r"<blockquote>(.*?)</blockquote>", style_blockquote, html_text, flags=re.S)
+
+    # 4. Style list items and their inner <section> wrappers.
+    html_text = re.sub(
+        r"<li><section>(.*?)</section></li>",
+        lambda m: f'<li style="{styles["li"]}"><section style="{styles["li_section"]}">{m.group(1)}</section></li>',
+        html_text,
+        flags=re.S,
+    )
+
+    # 5. Style remaining standard tags without overwriting already-styled tags.
     for tag in [
-        "p", "h2", "h3", "ul", "ol", "li", "blockquote",
-        "strong", "em", "code", "pre", "hr", "table", "th", "td",
+        "p", "ul", "ol", "strong", "em", "code", "hr", "table", "th", "td",
         "figure", "figcaption",
     ]:
         st = styles[tag]
         html_text = re.sub(
-            rf"<{tag}(\s[^>]*)?>",
+            rf"<{tag}(?![^>]*style=)(\s[^>]*)?>",
             lambda mo, t=tag, s=st: f'<{t}{mo.group(1) or ""} style="{s}">',
             html_text,
         )
-    html_text = re.sub(r"<img\s+", f'<img style="{styles["img"]}" ', html_text)
-    return f'<section style="{styles["section"]}">\n{html_text}\n</section>'
+
+    html_text = re.sub(r"<img(?![^>]*style=)\s+", f'<img style="{styles["img"]}" ', html_text)
+
+    for idx, tok in enumerate(pre_tokens):
+        html_text = html_text.replace(f"\x00PRE{idx}\x00", tok)
+
+    return f'<section data-tool="mdnice编辑器" style="{styles["section"]}">\n{html_text}\n</section>'
 
 
 def auto_digest(meta: Dict[str, object], body_md: str, max_len: int = 110) -> str:
@@ -227,7 +384,6 @@ def load_image_bytes(src: str, repo_root: Path, slug: str) -> Tuple[bytes, str, 
     if src.startswith(("http://", "https://")):
         parsed = urlparse(src)
         filename = Path(parsed.path).name or "image.jpg"
-        # Fast-path local backup if present under output/generated-images/<slug>/
         local_candidate = repo_root / "output" / "generated-images" / slug / filename
         if local_candidate.is_file():
             data = local_candidate.read_bytes()
@@ -279,6 +435,52 @@ def upload_multipart(
     )
 
 
+def resolve_theme_icon_urls(
+    theme_key: str,
+    repo_root: Path,
+    token: Optional[str],
+) -> Dict[str, str]:
+    """Return heading decoration icon URLs (WeChat mmbiz.qpic.cn URLs when token is provided)."""
+    specs = THEME_ICON_SPECS.get(theme_key, THEME_ICON_SPECS["cuteGreen"])
+    if not token:
+        return {level: fallback_url for level, (_, fallback_url) in specs.items()}
+
+    cache_path = repo_root / "output" / "wechat-export" / ".theme-icon-cache.json"
+    cache: Dict[str, str] = {}
+    if cache_path.is_file():
+        try:
+            cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            cache = {}
+
+    resolved: Dict[str, str] = {}
+    changed = False
+    for level, (asset_name, fallback_url) in specs.items():
+        cached_url = cache.get(asset_name, "")
+        if cached_url and "mmbiz.qpic.cn" in cached_url:
+            resolved[level] = cached_url
+            continue
+        asset_path = THEME_ASSETS_DIR / asset_name
+        if asset_path.is_file():
+            img_bytes = asset_path.read_bytes()
+        else:
+            req = Request(fallback_url, headers={"User-Agent": "Mozilla/5.0"})
+            with DIRECT_OPENER.open(req, timeout=20) as resp:
+                img_bytes = resp.read()
+        up_resp = upload_multipart("/media/uploadimg", token, img_bytes, asset_name, "image/png")
+        wx_url = str(up_resp.get("url") or "")
+        if not wx_url:
+            raise RuntimeError(f"上传主题装饰图失败: {asset_name}")
+        cache[asset_name] = wx_url
+        resolved[level] = wx_url
+        changed = True
+
+    if changed:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    return resolved
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Path to blog Markdown file (e.g. content/posts/foo.md)")
@@ -292,6 +494,8 @@ def main() -> int:
         help="macOS Keychain service name storing AppID/AppSecret",
     )
     parser.add_argument("--dry-run", action="store_true", help="Inspect rendered metadata and images without calling WeChat API")
+    parser.add_argument("--update", action="store_true", help="Update the existing draft recorded in draft-receipt.json via /draft/update")
+    parser.add_argument("--media-id", default="", help="Explicit draft media_id to update (implies --update)")
     parser.add_argument("--force", action="store_true", help="Create a new draft even if a local receipt already exists")
     args = parser.parse_args()
 
@@ -318,7 +522,9 @@ def main() -> int:
     clean_body = export_wechat.strip_leading_duplicate_h1(clean_body, title)
     body_with_tokens, refs, _ = export_wechat.extract_links_and_clean(clean_body)
     inner_html = export_wechat.render_markdown_to_mdnice_html(body_with_tokens, refs)
-    wx_html = render_inline_html(inner_html, theme_key)
+
+    preview_icons = resolve_theme_icon_urls(theme_key, repo_root, token=None)
+    wx_html = render_inline_html(inner_html, theme_key, preview_icons)
 
     digest = (args.digest.strip() or auto_digest(meta, clean_body))[:120]
     body_img_srcs: List[str] = list(dict.fromkeys(re.findall(r'<img[^>]+src="([^"]+)"', wx_html)))
@@ -335,6 +541,11 @@ def main() -> int:
 
     print(f"Source   : {source_path}")
     print(f"Title    : {title} ({len(title)} chars)")
+    if len(title) > 20:
+        print(
+            f"Note     : title is {len(title)} chars (>20). Keep <=20 chars by default for image-post compatibility "
+            "(allowed as an exception for long-form articles when needed for click appeal)."
+        )
     print(f"Author   : {args.author}")
     print(f"Theme    : {theme_key}")
     print(f"Digest   : {digest} ({len(digest)} chars)")
@@ -346,24 +557,46 @@ def main() -> int:
         print("DRY RUN OK: WeChat API not called.")
         return 0
 
-    if receipt_path.is_file() and not args.force:
+    existing_receipt: Dict[str, object] = {}
+    if receipt_path.is_file():
+        try:
+            existing_receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_receipt = {}
+
+    do_update = bool(args.update or args.media_id)
+    target_media_id = args.media_id.strip() or str(existing_receipt.get("draft_media_id") or "")
+
+    if do_update and not target_media_id:
+        print(f"Error: --update requested but no draft_media_id found in {receipt_path}.", file=sys.stderr)
+        return 1
+
+    if not do_update and receipt_path.is_file() and not args.force:
         print(
             f"Skip: draft receipt already exists at {receipt_path}. "
-            "Check your WeChat Draft Box or rerun with --force to create another draft.",
+            "Use --update to update the existing draft in place, or --force to create a new draft.",
             file=sys.stderr,
         )
         return 1
 
     token = get_access_token(args.keychain_service)
 
-    # 1. Upload cover for thumb_media_id
-    cover_bytes, cover_name, cover_mime = load_image_bytes(cover_src, repo_root, slug)
-    thumb_resp = upload_multipart("/material/add_material", token, cover_bytes, cover_name, cover_mime, {"type": "image"})
-    thumb_media_id = str(thumb_resp.get("media_id") or "")
-    if not thumb_media_id:
-        raise RuntimeError("上传封面图后未返回 media_id。")
+    # 1. Resolve/upload theme heading decoration icons to WeChat mmbiz.qpic.cn
+    wx_icons = resolve_theme_icon_urls(theme_key, repo_root, token=token)
+    final_html = render_inline_html(inner_html, theme_key, wx_icons)
 
-    # 2. Upload all inline body images to WeChat mmbiz.qpic.cn
+    # 2. Reuse existing thumb_media_id when updating unless --cover was explicitly changed
+    thumb_media_id = ""
+    if do_update and not args.cover.strip() and existing_receipt.get("thumb_media_id"):
+        thumb_media_id = str(existing_receipt["thumb_media_id"])
+    else:
+        cover_bytes, cover_name, cover_mime = load_image_bytes(cover_src, repo_root, slug)
+        thumb_resp = upload_multipart("/material/add_material", token, cover_bytes, cover_name, cover_mime, {"type": "image"})
+        thumb_media_id = str(thumb_resp.get("media_id") or "")
+        if not thumb_media_id:
+            raise RuntimeError("上传封面图后未返回 media_id。")
+
+    # 3. Upload all inline body images to WeChat mmbiz.qpic.cn
     url_map: Dict[str, str] = {}
     for src in body_img_srcs:
         if "mmbiz.qpic.cn" in src:
@@ -375,11 +608,12 @@ def main() -> int:
             raise RuntimeError(f"上传正文图片失败: {src}")
         url_map[src] = wx_url
 
-    final_html = wx_html
     for old_url, new_url in url_map.items():
         final_html = final_html.replace(f'src="{old_url}"', f'src="{new_url}"')
 
-    # 3. Create draft via /draft/add
+    inline_html_path.write_text(final_html, encoding="utf-8")
+
+    # 4. Create or update draft
     article = {
         "article_type": "news",
         "title": title,
@@ -390,18 +624,30 @@ def main() -> int:
         "need_open_comment": 1,
         "only_fans_can_comment": 0,
     }
-    add_resp = post_api("/draft/add", query={"access_token": token}, payload={"articles": [article]})
-    draft_media_id = str(add_resp.get("media_id") or "")
-    if not draft_media_id:
-        raise RuntimeError("微信接口未返回草稿 media_id。")
+    if do_update:
+        post_api(
+            "/draft/update",
+            query={"access_token": token},
+            payload={"media_id": target_media_id, "index": 0, "articles": article},
+        )
+        draft_media_id = target_media_id
+        action = "UPDATED"
+    else:
+        add_resp = post_api("/draft/add", query={"access_token": token}, payload={"articles": [article]})
+        draft_media_id = str(add_resp.get("media_id") or "")
+        if not draft_media_id:
+            raise RuntimeError("微信接口未返回草稿 media_id。")
+        action = "CREATED"
 
-    # 4. Read back and verify
+    # 5. Read back and verify
     detail = post_api("/draft/get", query={"access_token": token}, payload={"media_id": draft_media_id})
     items = detail.get("news_item") or []
     if not isinstance(items, list) or len(items) != 1:
         raise RuntimeError(f"读回草稿条目数异常: {len(items) if isinstance(items, list) else items}")
     saved = items[0]
-    saved_imgs = len(re.findall(r"mmbiz\.qpic\.cn", str(saved.get("content") or "")))
+    saved_content = str(saved.get("content") or "")
+    saved_imgs = len(re.findall(r"<img[^>]+mmbiz\.qpic\.cn", saved_content))
+    saved_bg_icons = len(re.findall(r"background-image\s*:\s*url\([^)]*mmbiz\.qpic\.cn", saved_content))
 
     receipt = {
         "slug": slug,
@@ -411,11 +657,13 @@ def main() -> int:
         "draft_media_id": draft_media_id,
         "thumb_media_id": thumb_media_id,
         "wx_body_images": saved_imgs,
+        "wx_theme_bg_icons": saved_bg_icons,
         "verified": saved.get("title") == title and saved.get("thumb_media_id") == thumb_media_id,
     }
     receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Action   : {action}")
     print(f"Draft ID : {draft_media_id}")
-    print(f"Verified : {receipt['verified']} (wx_body_images={saved_imgs})")
+    print(f"Verified : {receipt['verified']} (wx_body_images={saved_imgs}, wx_theme_bg_icons={saved_bg_icons})")
     print(f"Receipt  : {receipt_path}")
     return 0
 

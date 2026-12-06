@@ -21,7 +21,7 @@ Directory boundaries:
 - `research/` holds reusable per-article research notes and image prompts worth keeping in Git.
 - `output/` and `.playwright-mcp/` are gitignored local working outputs (generated images, WeChat exports, browser artifacts).
 
-Use a clear title, a useful opening explanation, and descriptive image alt text. Explain technical terms for beginners. Source technical claims when checking accuracy. Keep platform reference formatting separate from factual content.
+Use a clear title, a useful opening explanation, and descriptive image alt text. Keep new titles at or under 20 characters by default: WeChat image posts (贴图) have a strict 20-character maximum, and standard articles should also stay within 20 characters because they may be converted into image posts (exceeding 20 characters is allowed for standard articles only as an intentional exception when needed for click appeal). Explain technical terms for beginners. Source technical claims when checking accuracy. Keep platform reference formatting separate from factual content.
 
 ## Taxonomy and discovery
 

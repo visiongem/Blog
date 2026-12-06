@@ -14,6 +14,7 @@ Respond to the user in Chinese. Keep canonical project rules and new asset paths
 - When both versions already exist, identify the pair by content and article identity, not only by matching filenames. Synchronize the requested shared changes while preserving each platform's formatting.
 - Keep `docs/` strictly for permanent project guidelines. Place reusable per-article research notes and image prompts in `research/`; local temporary exports and generated images go in gitignored `output/`.
 - Write beginner-friendly Chinese with concrete explanations. Verify technical claims against primary sources when reviewing accuracy; distinguish examples from actual events and facts from assumptions.
+- Keep new titles within 20 characters by default for both articles and WeChat image posts (贴图). Image posts must strictly stay at or under 20 characters; regular articles should also stay within 20 characters (since articles may be converted into image posts), exceeding 20 characters only as a deliberate exception when needed for click appeal.
 - Preserve blog frontmatter and existing cover fields. Keep WeChat manuscripts suitable for copying into the editor; ordinary Markdown external links must not be described as guaranteed clickable there. Use numbered references with full URLs when providing references for manual WeChat copying.
 - Preserve the current draft/publication state unless the user requests a change. Read [docs/PROJECT_GUIDELINES.md](docs/PROJECT_GUIDELINES.md) for content, taxonomy, stable URLs, theme maintenance, and build conventions.
 
