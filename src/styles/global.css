@@ -20,6 +20,8 @@
     --hero-glow-2: rgba(99, 102, 241, 0.12);
     --code-inline-bg: rgba(56, 189, 248, 0.1);
     --code-inline-text: #7dd3fc;
+    --selection-bg: rgba(56, 189, 248, 0.3);
+    --selection-text: #f0f9ff;
     color-scheme: dark;
   }
 
@@ -40,6 +42,8 @@
     --hero-glow-2: rgba(99, 102, 241, 0.08);
     --code-inline-bg: rgba(2, 132, 199, 0.08);
     --code-inline-text: #0369a1;
+    --selection-bg: rgba(14, 165, 233, 0.22);
+    --selection-text: #0f172a;
     color-scheme: light;
   }
 
@@ -64,6 +68,11 @@
     color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
   }
 
   code,
