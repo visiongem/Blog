@@ -3,6 +3,7 @@ title: '第 5 篇：一条规则，值得占用 AI 的注意力吗？——让�
 date: 2026-08-14T21:00:00+08:00
 draft: false
 tags: ["AI", "Claude Code", "Codex", "Agent", "项目治理"]
+series: "AI学习笔记"
 categories: ["AI"]
 ---
 

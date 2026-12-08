@@ -3,6 +3,7 @@ title: '第 4 篇：别把所有规则塞进 CLAUDE.md——CLAUDE.md、Rules、
 date: 2026-08-13T21:00:00+08:00
 draft: false
 tags: ["AI", "Claude Code", "Codex", "Agent", "项目治理"]
+series: "AI学习笔记"
 categories: ["AI"]
 ---
 

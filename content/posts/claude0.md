@@ -2,6 +2,7 @@
 title: '别把 CLAUDE.md 写成项目百科：重新理解 AI Coding Agent 的项目规则'
 date: 2026-08-10T21:00:00+08:00
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI", "Claude Code", "Codex", "Agent", "项目治理"]
 ---

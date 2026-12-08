@@ -2,6 +2,7 @@
 title: "认识 ChatGLM：一个更懂中文的大模型"
 date: 2026-06-14T10:00:00+08:00
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI"]
 ---

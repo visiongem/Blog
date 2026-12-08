@@ -3,6 +3,7 @@ title: "重生之我用AI写小说"
 date: 2026-11-15
 draft: true
 tags: ["AI", "写作", "网文"]
+series: "AI学习笔记"
 categories: ["AI"]
 cover:
   image: "images/ai-novel-writing/01-cover.png"

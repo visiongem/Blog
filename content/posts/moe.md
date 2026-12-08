@@ -2,6 +2,7 @@
 title: "GPT-4 背后的秘密武器：MoE（混合专家）从入门到 2026 前沿全景"
 date: 2026-06-12T10:00:00+08:00
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI", "MoE"]
 ---

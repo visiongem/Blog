@@ -1,6 +1,7 @@
 ---
 title: "用 AI 做 App 图标：三步就够了"
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI", "App 图标", "Figma", "设计"]
 ---

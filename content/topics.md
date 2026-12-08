@@ -24,12 +24,18 @@ summary: "按问题和阅读顺序，找到值得接着读的文章。"
 
 涉及真实转账时，仍需核对当时的平台规则、网络和收款信息。
 
-## AI 工具实践：让项目规则真正有用
+## AI学习笔记
 
-1. [项目规则为什么不该写成百科]({{< relref "posts/claude0.md" >}})
-2. [CLAUDE.md 应该写什么]({{< relref "posts/claude1.md" >}})
-3. [规则越来越长，怎样做减法]({{< relref "posts/claude2.md" >}})
-4. [AI 写得更快后，代码审查怎样跟上]({{< relref "posts/review.md" >}})
-5. [给代码审查加几道理解题]({{< relref "posts/pr_skill.md" >}})
+1. [理解大模型结构：MoE（混合专家）从入门到前沿]({{< relref "posts/moe.md" >}})
+2. [项目规则为什么不该写成百科]({{< relref "posts/claude0.md" >}})
+3. [CLAUDE.md 应该写什么]({{< relref "posts/claude1.md" >}})
+4. [规则越来越长，怎样做减法]({{< relref "posts/claude2.md" >}})
+5. [CLAUDE.md、Rules、Skill、Hook 怎么分工]({{< relref "posts/claude3.md" >}})
+6. [让项目规则持续进化的长期维护机制]({{< relref "posts/claude4.md" >}})
+7. [把 Agent 项目规则收回治理层：用软链接维护统一规则源]({{< relref "posts/agent-rules-symlink-guide.md" >}})
+8. [ECC：AI 编程助手的跨平台工作流系统]({{< relref "posts/ecc-agent-harness.md" >}})
+9. [AI 写得更快后，代码审查怎样跟上]({{< relref "posts/review.md" >}})
+10. [给代码审查加几道理解题]({{< relref "posts/pr_skill.md" >}})
+11. [如何用 Gemini Live API 打造实时语音 AI Agent？]({{< relref "posts/gemini-live-voice-agent-architecture.md" >}})
 
 更多文章可以从[归档]({{< relref "archives.md" >}})或[搜索]({{< relref "search.md" >}})查找。

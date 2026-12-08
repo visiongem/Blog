@@ -2,6 +2,7 @@
 title: "羊驼风暴：Meta LLaMA 从意外泄露到开源帝国的完整故事"
 date: 2026-06-13T10:00:00+08:00
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI"]
 ---

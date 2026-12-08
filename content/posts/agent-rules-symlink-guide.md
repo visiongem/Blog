@@ -2,6 +2,7 @@
 title: "把 Agent 项目规则收回治理层：用软链接维护统一规则源"
 date: 2026-07-15T21:00:00+08:00
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI", "Agent", "Claude Code", "Cursor", "Gemini CLI", "软链接", "项目治理"]
 ---

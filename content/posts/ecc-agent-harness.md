@@ -2,6 +2,7 @@
 title: "ECC：一个 21 万+ Star 的 AI 编程助手「操作系统」"
 date: 2026-06-22T21:00:00+08:00
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI", "Claude Code", "Cursor", "Agent", "生产力"]
 ---

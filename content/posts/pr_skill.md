@@ -1,6 +1,7 @@
 ---
 title: "PR 看完就批准？试试给代码审查加几道理解题"
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI", "代码审查", "PR", "软件工程"]
 ---

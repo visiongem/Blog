@@ -2,6 +2,7 @@
 title: "AI 写代码越来越快，代码审查为什么成了瓶颈？"
 date: 2026-10-16T21:00:00+08:00
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI", "代码审查", "Agent", "软件工程", "测试"]
 ---

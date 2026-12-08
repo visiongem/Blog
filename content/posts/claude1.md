@@ -2,6 +2,7 @@
 title: '第 2 篇：CLAUDE.md 应该写什么？——从项目事实到隐性规则，判断 AI Agent 真正需要知道的信息'
 date: 2026-08-11T21:00:00+08:00
 draft: false
+series: "AI学习笔记"
 categories: ["AI"]
 tags: ["AI", "Claude Code", "Codex", "Agent", "项目治理"]
 ---
