@@ -2,6 +2,7 @@
 title: "只是点了个“授权”，为什么 USDT 就能被转走？"
 date: 2026-11-19T14:00:00+08:00
 draft: false
+series: "区块链科普"
 categories: ["区块链"]
 tags: ["区块链", "USDT", "钱包", "智能合约", "授权"]
 cover:

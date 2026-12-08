@@ -2,6 +2,7 @@
 title: "都是 USDT，为什么不能随便选个网络转？"
 date: 2026-11-20T14:00:00+08:00
 draft: false
+series: "区块链科普"
 categories: ["区块链"]
 tags: ["区块链", "USDT", "钱包", "转账", "跨链"]
 ---

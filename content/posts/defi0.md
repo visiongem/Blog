@@ -2,6 +2,7 @@
 title: "聊聊 DeFi，这个不需要银行的金融系统"
 date: 2026-06-08T10:00:00+08:00
 draft: false
+series: "区块链科普"
 categories: ["区块链"]
 tags: ["区块链", "DeFi"]
 ---

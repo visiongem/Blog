@@ -2,6 +2,7 @@
 title: "钱包里突然多了几千 USDT，真能转出去吗？"
 date: 2026-11-21T14:00:00+08:00
 draft: false
+series: "区块链科普"
 categories: ["区块链"]
 tags: ["区块链", "USDT", "钱包", "代币", "安全"]
 cover:

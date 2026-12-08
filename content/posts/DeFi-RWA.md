@@ -2,6 +2,7 @@
 title: "DeFi + RWA：链上金融的「发动机」与「燃油」"
 date: 2026-06-09T10:00:00+08:00
 draft: false
+series: "区块链科普"
 categories: ["区块链"]
 tags: ["区块链", "DeFi", "RWA"]
 ---

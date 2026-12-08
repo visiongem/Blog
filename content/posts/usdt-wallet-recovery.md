@@ -2,6 +2,7 @@
 title: "手机丢了，USDT 就没了？钱包里的钱到底存在哪？"
 date: 2026-11-22T14:00:00+08:00
 draft: false
+series: "区块链科普"
 categories: ["区块链"]
 tags: ["区块链", "USDT", "钱包", "助记词", "私钥"]
 ---

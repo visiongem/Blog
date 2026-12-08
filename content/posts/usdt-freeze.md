@@ -2,6 +2,7 @@
 title: "私钥明明在我手里，USDT 为什么还能被冻结？"
 date: 2026-11-17T12:00:00+08:00
 draft: false
+series: "区块链科普"
 categories: ["区块链"]
 tags: ["区块链", "USDT", "钱包", "智能合约"]
 cover:
