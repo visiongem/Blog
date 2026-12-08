@@ -98,8 +98,8 @@ THEME_STYLES: Dict[str, Dict[str, str]] = {
         "strong": "font-weight: bold;line-height: 1.75em;color: rgb(74, 74, 74);",
         "em": "font-style: italic;color: rgb(89, 89, 89);font-size: 15px;",
         "code": "font-size: 14px;padding: 2px 4px;border-radius: 4px;margin: 0 2px;color: #28ca71;background-color: rgba(27, 31, 35, 0.05);font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;word-break: break-all;",
-        "pre": "margin-top: 10px;margin-bottom: 10px;padding: 12px 14px;background-color: #f6f8fa;border-radius: 4px;overflow-x: auto;font-size: 13px;line-height: 1.6;",
-        "pre_code": "font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;font-size: 13px;color: rgb(63, 63, 63);background-color: transparent;padding: 0;margin: 0;",
+        "pre": "margin: 14px 0;padding: 14px 16px;background-color: #f6f8fa;border: 1px solid #e5e7eb;border-radius: 6px;overflow-x: auto;font-size: 13px;line-height: 1.65;text-align: left;white-space: nowrap;word-break: normal;hyphens: none;-webkit-hyphens: none;",
+        "pre_code": "display: block;font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;font-size: 13px;line-height: 1.65;color: #24292e;background-color: transparent;padding: 0;margin: 0;text-align: left;white-space: nowrap;word-break: normal;hyphens: none;-webkit-hyphens: none;",
         "hr": "height: 1px;padding: 0;border: none;text-align: center;margin: 16px 0;background-image: linear-gradient(to right, rgba(93, 186, 133, 0), rgba(93, 186, 133, 0.75), rgba(93, 186, 133, 0));",
         "table": "display: table;width: 100%;border-collapse: collapse;margin: 14px 0;text-align: left;font-size: 14px;",
         "th": "font-size: 14px;border: 1px solid #ccc;padding: 6px 10px;text-align: left;font-weight: bold;background-color: #f0f0f0;color: rgb(63, 63, 63);",
@@ -148,8 +148,8 @@ THEME_STYLES: Dict[str, Dict[str, str]] = {
         "strong": "font-weight: bold;line-height: 1.75em;color: rgb(74, 74, 74);",
         "em": "font-style: italic;color: rgb(89, 89, 89);font-size: 15px;",
         "code": "font-size: 14px;padding: 2px 4px;border-radius: 4px;margin: 0 2px;color: rgb(60, 112, 198);background-color: rgba(27, 31, 35, 0.05);font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;word-break: break-all;",
-        "pre": "margin-top: 10px;margin-bottom: 10px;padding: 12px 14px;background-color: #f6f8fa;border-radius: 4px;overflow-x: auto;font-size: 13px;line-height: 1.6;",
-        "pre_code": "font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;font-size: 13px;color: rgb(63, 63, 63);background-color: transparent;padding: 0;margin: 0;",
+        "pre": "margin: 14px 0;padding: 14px 16px;background-color: #f6f8fa;border: 1px solid #e5e7eb;border-radius: 6px;overflow-x: auto;font-size: 13px;line-height: 1.65;text-align: left;white-space: nowrap;word-break: normal;hyphens: none;-webkit-hyphens: none;",
+        "pre_code": "display: block;font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;font-size: 13px;line-height: 1.65;color: #24292e;background-color: transparent;padding: 0;margin: 0;text-align: left;white-space: nowrap;word-break: normal;hyphens: none;-webkit-hyphens: none;",
         "hr": "height: 1px;padding: 0;border: none;text-align: center;margin: 16px 0;background-image: linear-gradient(to right, rgba(60, 122, 198, 0), rgba(60, 122, 198, 0.75), rgba(60, 122, 198, 0));",
         "table": "display: table;width: 100%;border-collapse: collapse;margin: 14px 0;text-align: left;font-size: 14px;",
         "th": "font-size: 14px;border: 1px solid #ccc;padding: 6px 10px;text-align: left;font-weight: bold;background-color: #f0f0f0;color: rgb(63, 63, 63);",
@@ -223,18 +223,40 @@ def render_inline_html(inner_html: str, theme_key: str, icon_urls: Dict[str, str
         html_text,
     )
 
-    # 2. Protect <pre><code> blocks so inline <code> styling does not override block code styling.
+    # 2. Protect fenced code blocks (stripping export_wechat's outer code-snippet__fix / line-index ul
+    #    wrapper, which WeChat's Draft API otherwise turns into bulleted lists pushing code off-screen)
+    #    so inline <code> / <ul> styling never corrupts block code styling.
     pre_tokens: List[str] = []
 
+    def format_wechat_code_lines(code_inner: str) -> str:
+        # WeChat's mp.weixin.qq.com editor strips raw '\n' inside <pre><code> and collapses runs of spaces.
+        # Convert each newline to explicit <br/> and preserve indentation / multi-space runs with &nbsp;.
+        formatted_lines: List[str] = []
+        for raw_line in code_inner.replace("\r\n", "\n").split("\n"):
+            # Preserve leading indentation and any 2+ space runs, plus tabs -> 4 &nbsp;
+            line = raw_line.replace("\t", "    ")
+            line = re.sub(r"^( +)", lambda sm: "&nbsp;" * len(sm.group(1)), line)
+            line = re.sub(r" {2,}", lambda sm: "&nbsp;" * len(sm.group(0)), line)
+            formatted_lines.append(line if line else "&nbsp;")
+        return "<br/>".join(formatted_lines)
+
     def hold_pre(m: re.Match) -> str:
-        code_inner = m.group(1)
+        code_html = format_wechat_code_lines(m.group(1))
         rendered = (
-            f'<pre data-tool="mdnice编辑器" style="{styles["pre"]}">'
-            f'<code style="{styles["pre_code"]}">{code_inner}</code></pre>'
+            f'<section data-tool="mdnice编辑器" style="{styles["pre"]}">'
+            f'<code style="{styles["pre_code"]}">{code_html}</code></section>'
         )
         pre_tokens.append(rendered)
         return f"\x00PRE{len(pre_tokens) - 1}\x00"
 
+    html_text = re.sub(
+        r'<pre class="custom"><section class="code-snippet__fix">'
+        r'(?:<ul class="code-snippet__line-index">.*?</ul>)?'
+        r'<pre><code[^>]*>(.*?)</code></pre></section></pre>',
+        hold_pre,
+        html_text,
+        flags=re.S,
+    )
     html_text = re.sub(r"<pre><code[^>]*>(.*?)</code></pre>", hold_pre, html_text, flags=re.S)
 
     # 3. Style blockquotes and paragraphs inside blockquotes distinctly.
