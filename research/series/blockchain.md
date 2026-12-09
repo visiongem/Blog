@@ -29,7 +29,7 @@
   - 结尾：给出 3 条以内普通人能直接对照执行的安全核对习惯，并附简洁风险提示。
 - **配图规范**：流程示意图、角色关系图（用户 / 交易所 / 钱包 / 合约）优先直观易懂，图床路径遵循 `BlogImages` 规则。
 
-## 4. 已发篇目与衔接表（29 篇）
+## 4. 已发与已成稿篇目衔接表（35 篇）
 
 | # | 文件 | 子脉络 | 标题 |
 | --- | --- | --- | --- |
@@ -62,7 +62,13 @@
 | 27 | `content/posts/exchange-orderbook-vs-amm.md` | 交易所内部机制 | 在交易所挂单买卖，价格到底是谁定出来的？订单簿 vs 链上池子 |
 | 28 | `content/posts/hd-wallet-derivation-path.md` | 钱包与冷钱包进阶 | 为什么同一组 12 个助记词，能同时管比特币、以太坊和波场几十条链？ |
 | 29 | `content/posts/mining-pool-payout-mechanism.md` | 挖矿、矿池与共识 | 几万台矿机一起进矿池挖矿，怎么分钱才不怕有人「划水」或作弊？ |
+| 30 | `content/posts/usdt-tron-multisig-scam.md` | USDT 防骗与安全 | 助记词没泄，USDT却转不出？小心多签 |
+| 31 | `content/posts/usdt-wallet-theft-entry-points.md` | USDT 防骗与安全 | 没点陌生链接，USDT怎么一夜归零了？ |
+| 32 | `content/posts/usdt-kyt-dirty-funds-risk.md` | USDT 防骗与安全 | 收了来路不明的USDT，为什么会被风控？ |
+| 33 | `content/posts/usdt-fake-staking-mining-scam.md` | USDT 防骗与安全 | USDT放自己钱包生息？拆解链上假挖矿 |
+| 34 | `content/posts/usdt-trc20-fee-energy-scam.md` | USDT 防骗与安全 | 转USDT手续费好几美元？租能量靠谱吗？ |
+| 35 | `content/posts/usdt-watch-only-wallet-scam.md` | USDT 防骗与安全 | 钱包里真有几万USDT，为何转不出去？ |
 
 ## 5. 后续补齐路线图
 
-完整 19 篇补齐计划与穿插发布节拍见 `research/blockchain-roadmap.md`（第 1 批 3 篇已于 2026-12-02 发布；第 2 批 3 篇已于 2026-12-06 发布）。
+后续主线已调整为 **12 篇「USDT + 小白防骗/转账避坑」计划**（4 批 × 3 篇，全部严格 ≤20 字标题），完整清单见 `research/blockchain-roadmap.md`（此前按旧路线已发布的 6 篇亦归档在内）。
