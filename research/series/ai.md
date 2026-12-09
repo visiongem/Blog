@@ -31,7 +31,7 @@
   - 默认 16:9 比例，封面主体与文字保留在中央正方形安全区内（不画裁剪框），正文优先配架构流程图或对比示意图；
   - 视觉基调偏向清爽深浅对比的科技/工程图解风，字迹清晰、信息密度克制。
 
-## 4. 已发与已成稿篇目衔接表（15 篇）
+## 4. 已发与已成稿篇目衔接表（16 篇）
 
 > 写新文章前先扫一遍此表，避免重复讲透过的概念，需要时自然衔接前文。
 
@@ -52,3 +52,4 @@
 | 13 | `content/posts/pr_skill.md` | 代码审查 | PR 看完就批准？试试给代码审查加几道理解题 |
 | 14 | `content/posts/ai-assisted-novel-writing.md` | AI 实践（草稿） | 重生之我用AI写小说 |
 | 15 | `content/posts/gemini-live-voice-agent-architecture.md` | 应用与 API 实战 | 如何用 Gemini Live API 打造实时语音 AI Agent？ |
+| 16 | `content/posts/ai-indie-app-idea-validation.md` | 独立开发与选题 | AI 时代做独立 App，怎么挑出靠谱点子 |
