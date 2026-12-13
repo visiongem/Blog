@@ -31,7 +31,7 @@
   - 默认 16:9 比例，封面主体与文字保留在中央正方形安全区内（不画裁剪框），正文优先配架构流程图或对比示意图；
   - 视觉基调偏向清爽深浅对比的科技/工程图解风，字迹清晰、信息密度克制。
 
-## 4. 已发与已成稿篇目衔接表（18 篇）
+## 4. 已发与已成稿篇目衔接表（22 篇）
 
 > 写新文章前先扫一遍此表，避免重复讲透过的概念，需要时自然衔接前文。
 
@@ -55,3 +55,7 @@
 | 16 | `content/posts/ai-indie-app-idea-validation.md` | 独立开发与选题 | AI 时代做独立 App，怎么挑出靠谱点子 |
 | 17 | `content/posts/ai-project-breakdown-dependency-graph.md` | 独立开发与规划 | 写代码前用 AI 拆项目：从想法到任务图 |
 | 18 | `content/posts/ai-harness-crash-course.md` | Agent 架构与工程 | AI Harness 速成：四大核心模块 |
+| 19 | `content/posts/ai-video-15-approaches-guide.md` | AI 视频技术全景 | AI 做视频全景：15 种技术路线与选型 |
+| 20 | `content/posts/ai-code-driven-animation-guide.md` | 代码驱动动画实测 | 不用视频模型，AI 写代码也能做动画 |
+| 21 | `content/posts/ai-english-animation-pipeline.md` | AI 视频量产流水线 | AI 英语动画实战：角色复用与流水线 |
+| 22 | `content/posts/ai-code-3d-shader-video-guide.md` | 3D 与着色器视频 | AI 代码生成 3D 与着色器视频 |
