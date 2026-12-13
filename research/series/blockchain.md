@@ -29,7 +29,7 @@
   - 结尾：给出 3 条以内普通人能直接对照执行的安全核对习惯，并附简洁风险提示。
 - **配图规范**：流程示意图、角色关系图（用户 / 交易所 / 钱包 / 合约）优先直观易懂，图床路径遵循 `BlogImages` 规则。
 
-## 4. 已发与已成稿篇目衔接表（35 篇）
+## 4. 已发与已成稿篇目衔接表（38 篇）
 
 | # | 文件 | 子脉络 | 标题 |
 | --- | --- | --- | --- |
@@ -68,6 +68,9 @@
 | 33 | `content/posts/usdt-fake-staking-mining-scam.md` | USDT 防骗与安全 | USDT放自己钱包生息？拆解链上假挖矿 |
 | 34 | `content/posts/usdt-trc20-fee-energy-scam.md` | USDT 防骗与安全 | 转USDT手续费好几美元？租能量靠谱吗？ |
 | 35 | `content/posts/usdt-watch-only-wallet-scam.md` | USDT 防骗与安全 | 钱包里真有几万USDT，为何转不出去？ |
+| 36 | `content/posts/usdt-transfer-stuck-speedup-cancel.md` | USDT 转账避坑 | 转USDT一直卡在确认中，能取消吗？ |
+| 37 | `content/posts/exchange-deposit-memo-tag.md` | USDT 转账避坑 | 充币漏填了备注Memo，币就找不回了吗？ |
+| 38 | `content/posts/usdt-cross-chain-bridge-risks.md` | USDT 转账避坑 | 不同链的USDT互转，跨链桥安全吗？ |
 
 ## 5. 后续补齐路线图
 

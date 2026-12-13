@@ -27,9 +27,9 @@
 
 | 编号 | 建议文件 | 建议标题（≤20 字） | 字数 | 核心内容与防骗点 | 衔接旧文 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| U7 | `content/posts/usdt-transfer-stuck-speedup-cancel.md` | 转USDT一直卡在确认中，能取消吗？ | 18 | 转账卡在「打包中」的排队原理（交易序号阻塞与手续费竞价）；钱包「加速/取消」如何靠同序号更高手续费覆写，以及何时彻底拦不住 | `usdt-gas.md`、`usdt-deposit-pending.md` | 待写 |
-| U8 | `content/posts/exchange-deposit-memo-tag.md` | 充币漏填了备注Memo，币就找不回了吗？ | 20 | 共享充值地址为何需要 Memo/Tag 自动分账；漏填后链上成功但平台无法自动归属的排查边界与必备凭证清单 | `usdt-deposit-pending.md`、`exchange-deposit-sweep-architecture.md` | 待写 |
-| U9 | `content/posts/usdt-cross-chain-bridge-risks.md` | 不同链的USDT互转，跨链桥安全吗？ | 18 | 从「以太坊 USDT 换波场/其他链 USDT」切入，讲清跨链桥锁定铸造与资金池互换两种原理、为何频发失窃以及如何防假跨链桥钓鱼站 | `usdt-network.md` | 待写 |
+| U7 | `content/posts/usdt-transfer-stuck-speedup-cancel.md` | 转USDT一直卡在确认中，能取消吗？ | 18 | 转账卡在「打包中」的排队原理（交易序号阻塞与手续费竞价）；钱包「加速/取消」如何靠同序号更高手续费覆写，以及何时彻底拦不住 | `usdt-gas.md`、`usdt-deposit-pending.md` | 已推公众号草稿箱 |
+| U8 | `content/posts/exchange-deposit-memo-tag.md` | 充币漏填了备注Memo，币就找不回了吗？ | 20 | 共享充值地址为何需要 Memo/Tag 自动分账；漏填后链上成功但平台无法自动归属的排查边界与必备凭证清单 | `usdt-deposit-pending.md`、`exchange-deposit-sweep-architecture.md` | 已推公众号草稿箱 |
+| U9 | `content/posts/usdt-cross-chain-bridge-risks.md` | 不同链的USDT互转，跨链桥安全吗？ | 18 | 从「以太坊 USDT 换波场/其他链 USDT」切入，讲清跨链桥锁定铸造与资金池互换两种原理、为何频发失窃以及如何防假跨链桥钓鱼站 | `usdt-network.md` | 已推公众号草稿箱 |
 
 ### 第 4 批：安全收官与长尾搜索（夯实合集）
 
