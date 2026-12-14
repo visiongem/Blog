@@ -35,9 +35,9 @@
 
 | 编号 | 建议文件 | 建议标题（≤20 字） | 字数 | 核心内容与防骗点 | 衔接旧文 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| U10 | `content/posts/usdt-revoke-approval-guide.md` | 钱包授权太多不安全？怎么检查和取消？ | 18 | 承接旧文 `usdt-approve.md` 的实操防线：如何自查历史 USDT 无限授权、取消授权为何也花手续费、以及「假撤销授权网站」钓鱼识别 | `usdt-approve.md` | 待写 |
-| U11 | `content/posts/usdt-vs-usdc-safety-difference.md` | USDT和USDC都值1美元，有啥区别？ | 20 | 新手高频搜索对比：发行机制、储备披露方式、冻结权限、常见网络分布与日常转账差异（纯客观科普，不荐买） | `USDT_mint.md`、`usdt-freeze.md` | 待写 |
-| U12 | `content/posts/usdt-wrong-address-recovery-truth.md` | USDT转错地址了，找客服能追回吗？ | 18 | 拆解转错陌生人地址、充错链进交易所、转入合约地址 3 种结局；重点拆穿「付费黑客帮追回 USDT」的**二次诈骗** | `usdt-address-poisoning.md`、`usdt-network.md` | 待写 |
+| U10 | `content/posts/usdt-revoke-approval-guide.md` | 钱包授权太多不安全？怎么检查和取消？ | 18 | 承接旧文 `usdt-approve.md` 的实操防线：如何自查历史 USDT 无限授权、取消授权为何也花手续费、以及「假撤销授权网站」钓鱼识别 | `usdt-approve.md` | 已推公众号草稿箱 |
+| U11 | `content/posts/usdt-vs-usdc-safety-difference.md` | USDT和USDC都值1美元，有啥区别？ | 20 | 新手高频搜索对比：发行机制、储备披露方式、冻结权限、常见网络分布与日常转账差异（纯客观科普，不荐买） | `USDT_mint.md`、`usdt-freeze.md` | 已推公众号草稿箱 |
+| U12 | `content/posts/usdt-wrong-address-recovery-truth.md` | USDT转错地址了，找客服能追回吗？ | 18 | 拆解转错陌生人地址、充错链进交易所、转入合约地址 3 种结局；重点拆穿「付费黑客帮追回 USDT」的**二次诈骗** | `usdt-address-poisoning.md`、`usdt-network.md` | 已推公众号草稿箱 |
 
 ---
 

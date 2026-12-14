@@ -29,7 +29,7 @@
   - 结尾：给出 3 条以内普通人能直接对照执行的安全核对习惯，并附简洁风险提示。
 - **配图规范**：流程示意图、角色关系图（用户 / 交易所 / 钱包 / 合约）优先直观易懂，图床路径遵循 `BlogImages` 规则。
 
-## 4. 已发与已成稿篇目衔接表（38 篇）
+## 4. 已发与已成稿篇目衔接表（41 篇）
 
 | # | 文件 | 子脉络 | 标题 |
 | --- | --- | --- | --- |
@@ -71,6 +71,9 @@
 | 36 | `content/posts/usdt-transfer-stuck-speedup-cancel.md` | USDT 转账避坑 | 转USDT一直卡在确认中，能取消吗？ |
 | 37 | `content/posts/exchange-deposit-memo-tag.md` | USDT 转账避坑 | 充币漏填了备注Memo，币就找不回了吗？ |
 | 38 | `content/posts/usdt-cross-chain-bridge-risks.md` | USDT 转账避坑 | 不同链的USDT互转，跨链桥安全吗？ |
+| 39 | `content/posts/usdt-revoke-approval-guide.md` | USDT 防骗与安全 | 钱包授权太多不安全？怎么检查和取消？ |
+| 40 | `content/posts/usdt-vs-usdc-safety-difference.md` | DeFi / RWA / 稳定币 | USDT和USDC都值1美元，有啥区别？ |
+| 41 | `content/posts/usdt-wrong-address-recovery-truth.md` | USDT 防骗与安全 | USDT转错地址了，找客服能追回吗？ |
 
 ## 5. 后续补齐路线图
 
