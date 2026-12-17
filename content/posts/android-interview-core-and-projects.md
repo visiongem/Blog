@@ -34,9 +34,9 @@ Android 的 `Handler` 用来在线程间发消息。你调用 `postDelayed(runna
 
 **面试回答模板**
 
-> `Message` 里记录执行时间的时间戳变量名叫 **`when`**，类型是 `long`，`MessageQueue` 底层就是按 `when` 从小到大排序的单向链表。
->
-> 它的值是用 `SystemClock.uptimeMillis()` 加上延迟时间算出来的，没有用 `System.currentTimeMillis()`。因为 `currentTimeMillis()` 是系统墙上时间，用户改手机时间或者网络校时会导致时间跳变，定时消息就不准了；而 `uptimeMillis()` 是开机以来的相对时间，单调递增，不会受修改系统时间的影响。
+`Message` 里记录执行时间的时间戳变量名叫 **`when`**，类型是 `long`，`MessageQueue` 底层就是按 `when` 从小到大排序的单向链表。
+
+它的值是用 `SystemClock.uptimeMillis()` 加上延迟时间算出来的，没有用 `System.currentTimeMillis()`。因为 `currentTimeMillis()` 是系统墙上时间，用户改手机时间或者网络校时会导致时间跳变，定时消息就不准了；而 `uptimeMillis()` 是开机以来的相对时间，单调递增，不会受修改系统时间的影响。
 
 ---
 
@@ -73,15 +73,15 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> 应用冷启动主要涉及桌面、系统服务 `system_server` 和 `Zygote` 三个角色。
->
-> 第一步，点击图标后，Launcher 通过 **Binder** 通知 `system_server` 里的 AMS/ATMS 要启动某个 Activity。
->
-> 第二步，AMS 检查发现目标进程不存在，就通过 **LocalSocket（Unix 域套接字）** 给 Zygote 发消息请求创建新进程。这里不用 Binder 而用 Socket，是因为 Binder 是多线程机制，多线程环境下执行 `fork()` 容易引发死锁，Zygote 保持单线程监听 Socket 才能安全孵化。
->
-> 第三步，Zygote 收到请求后调用 Linux 的 `fork()` 孵化出新的 App 进程。因为 Zygote 开机时已经预加载了 ART 虚拟机和常用系统类，配合写时复制机制，新进程启动很快。
->
-> 第四步，新进程进入 `ActivityThread.main()`，启动主线程 Looper，再通过 **Binder** 回调 AMS 的 `attachApplication`，接着由 AMS 通知新进程创建 `Application` 并走首页 Activity 的 `onCreate`、`onStart`、`onResume` 和首帧渲染。
+应用冷启动主要涉及桌面、系统服务 `system_server` 和 `Zygote` 三个角色。
+
+第一步，点击图标后，Launcher 通过 **Binder** 通知 `system_server` 里的 AMS/ATMS 要启动某个 Activity。
+
+第二步，AMS 检查发现目标进程不存在，就通过 **LocalSocket（Unix 域套接字）** 给 Zygote 发消息请求创建新进程。这里不用 Binder 而用 Socket，是因为 Binder 是多线程机制，多线程环境下执行 `fork()` 容易引发死锁，Zygote 保持单线程监听 Socket 才能安全孵化。
+
+第三步，Zygote 收到请求后调用 Linux 的 `fork()` 孵化出新的 App 进程。因为 Zygote 开机时已经预加载了 ART 虚拟机和常用系统类，配合写时复制机制，新进程启动很快。
+
+第四步，新进程进入 `ActivityThread.main()`，启动主线程 Looper，再通过 **Binder** 回调 AMS 的 `attachApplication`，接着由 AMS 通知新进程创建 `Application` 并走首页 Activity 的 `onCreate`、`onStart`、`onResume` 和首帧渲染。
 
 ---
 
@@ -122,13 +122,13 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> Activity 有四种启动模式：`standard` 标准、`singleTop` 栈顶复用、`singleTask` 栈内复用和 `singleInstance` 单实例。
->
-> 在 A 是 `singleInstance`、B 是 `singleTask` 的场景下，A 会独占一个任务栈，B 在另一个任务栈。
->
-> 从 A 跳到 B 时，如果 B 是第一次创建，顺序是 `A.onPause` -> `B.onCreate` -> `B.onStart` -> `B.onResume` -> `A.onStop`。如果 B 已经在栈里存在了，会先清掉 B 上面的页面，然后走 `B.onNewIntent` -> `B.onRestart` -> `B.onStart` -> `B.onResume`，最后 `A.onStop`。
->
-> 从 B 按返回键回到 A 时，B 出栈销毁，A 所在的栈切回前台，顺序是 `B.onPause` -> `A.onRestart` -> `A.onStart` -> `A.onResume` -> `B.onStop` -> `B.onDestroy`。这里要注意，按返回键回到 A 不会走 `A.onNewIntent`，只有通过 `startActivity` 再次启动 A 时才会触发 `onNewIntent`。
+Activity 有四种启动模式：`standard` 标准、`singleTop` 栈顶复用、`singleTask` 栈内复用和 `singleInstance` 单实例。
+
+在 A 是 `singleInstance`、B 是 `singleTask` 的场景下，A 会独占一个任务栈，B 在另一个任务栈。
+
+从 A 跳到 B 时，如果 B 是第一次创建，顺序是 `A.onPause` -> `B.onCreate` -> `B.onStart` -> `B.onResume` -> `A.onStop`。如果 B 已经在栈里存在了，会先清掉 B 上面的页面，然后走 `B.onNewIntent` -> `B.onRestart` -> `B.onStart` -> `B.onResume`，最后 `A.onStop`。
+
+从 B 按返回键回到 A 时，B 出栈销毁，A 所在的栈切回前台，顺序是 `B.onPause` -> `A.onRestart` -> `A.onStart` -> `A.onResume` -> `B.onStop` -> `B.onDestroy`。这里要注意，按返回键回到 A 不会走 `A.onNewIntent`，只有通过 `startActivity` 再次启动 A 时才会触发 `onNewIntent`。
 
 ---
 
@@ -158,9 +158,9 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> 常见的内存泄漏主要有四类：第一是单例或静态变量持有了 Activity 的 Context；第二是匿名内部类或非静态内部类，比如在页面里直接写 `Handler` 发延迟消息，页面关了消息没清掉；第三是广播、EventBus 或各种回调监听注册了忘记反注册；第四是文件流、Cursor、属性动画或 WebView 没及时关闭。
->
-> 至于 LeakCanary 为什么引入依赖就能工作、不用在 Application 里手动初始化，是因为它利用了 **`ContentProvider` 的自动启动机制**。它在库的 `AndroidManifest.xml` 里注册了一个空的 `ContentProvider`，编译打包时 Gradle 会把它自动合并到主项目的清单文件里。应用启动时，系统会在 `Application.onCreate()` 之前自动调用所有 `ContentProvider` 的 `onCreate()`，LeakCanary 就是在这个时机完成了初始化和生命周期监听的注册。
+常见的内存泄漏主要有四类：第一是单例或静态变量持有了 Activity 的 Context；第二是匿名内部类或非静态内部类，比如在页面里直接写 `Handler` 发延迟消息，页面关了消息没清掉；第三是广播、EventBus 或各种回调监听注册了忘记反注册；第四是文件流、Cursor、属性动画或 WebView 没及时关闭。
+
+至于 LeakCanary 为什么引入依赖就能工作、不用在 Application 里手动初始化，是因为它利用了 **`ContentProvider` 的自动启动机制**。它在库的 `AndroidManifest.xml` 里注册了一个空的 `ContentProvider`，编译打包时 Gradle 会把它自动合并到主项目的清单文件里。应用启动时，系统会在 `Application.onCreate()` 之前自动调用所有 `ContentProvider` 的 `onCreate()`，LeakCanary 就是在这个时机完成了初始化和生命周期监听的注册。
 
 ---
 
@@ -196,11 +196,11 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> 手指点击屏幕后，事件会经由硬件驱动和 `InputManagerService` 传到应用进程，依次经过 `ViewRootImpl`、`Activity`、`PhoneWindow`、`DecorView`，然后沿着 View 树从外向内分发。
->
-> 整个分发靠三个方法配合：`dispatchTouchEvent` 负责分发，`onInterceptTouchEvent` 负责拦截（只有 `ViewGroup` 有），`onTouchEvent` 负责消费。
->
-> 事件传到每一层 `ViewGroup` 时，只要它不拦截，就会根据触摸坐标找到对应的子 View 继续往下传，直到传给目标 `Button`。到达 `Button` 后，如果没有被 `OnTouchListener` 消费掉，就会进入 `onTouchEvent`。因为 `Button` 默认是可点击的，它在 `ACTION_DOWN` 时返回 `true` 接住事件，等手指抬起收到 `ACTION_UP` 时触发 `performClick()`，最终回调 `OnClickListener.onClick()`。如果中间所有子 View 都不消费，事件就会按原路向上回传，最后交给 `Activity.onTouchEvent` 处理。
+手指点击屏幕后，事件会经由硬件驱动和 `InputManagerService` 传到应用进程，依次经过 `ViewRootImpl`、`Activity`、`PhoneWindow`、`DecorView`，然后沿着 View 树从外向内分发。
+
+整个分发靠三个方法配合：`dispatchTouchEvent` 负责分发，`onInterceptTouchEvent` 负责拦截（只有 `ViewGroup` 有），`onTouchEvent` 负责消费。
+
+事件传到每一层 `ViewGroup` 时，只要它不拦截，就会根据触摸坐标找到对应的子 View 继续往下传，直到传给目标 `Button`。到达 `Button` 后，如果没有被 `OnTouchListener` 消费掉，就会进入 `onTouchEvent`。因为 `Button` 默认是可点击的，它在 `ACTION_DOWN` 时返回 `true` 接住事件，等手指抬起收到 `ACTION_UP` 时触发 `performClick()`，最终回调 `OnClickListener.onClick()`。如果中间所有子 View 都不消费，事件就会按原路向上回传，最后交给 `Activity.onTouchEvent` 处理。
 
 ---
 
@@ -236,11 +236,11 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> View 的绘制从 `ViewRootImpl.performTraversals()` 开始，依次走 `measure`、`layout`、`draw` 三个流程。
->
-> `measure` 负责测量宽高，自顶向下递归调用 `onMeasure`；`layout` 负责确定子 View 在父容器里的上下左右位置；`draw` 负责真正把内容画到 Canvas 上，顺序是先画背景，再调 `onDraw` 画自己，再调 `dispatchDraw` 画子 View，最后画装饰。
->
-> 测量过程中用 `MeasureSpec` 传递尺寸要求，它是一个 32 位整数，高 2 位表示模式，低 30 位表示大小。模式分三种：第一种是 `EXACTLY` 精确模式，对应 `match_parent` 或具体数值；第二种是 `AT_MOST` 最大模式，对应 `wrap_content`，大小不能超过上限，自定义 View 时如果不重写 `onMeasure` 处理它，`wrap_content` 就会表现得像 `match_parent`；第三种是 `UNSPECIFIED` 未指定模式，常见于 `ScrollView` 或列表容器测量子 View 时。
+View 的绘制从 `ViewRootImpl.performTraversals()` 开始，依次走 `measure`、`layout`、`draw` 三个流程。
+
+`measure` 负责测量宽高，自顶向下递归调用 `onMeasure`；`layout` 负责确定子 View 在父容器里的上下左右位置；`draw` 负责真正把内容画到 Canvas 上，顺序是先画背景，再调 `onDraw` 画自己，再调 `dispatchDraw` 画子 View，最后画装饰。
+
+测量过程中用 `MeasureSpec` 传递尺寸要求，它是一个 32 位整数，高 2 位表示模式，低 30 位表示大小。模式分三种：第一种是 `EXACTLY` 精确模式，对应 `match_parent` 或具体数值；第二种是 `AT_MOST` 最大模式，对应 `wrap_content`，大小不能超过上限，自定义 View 时如果不重写 `onMeasure` 处理它，`wrap_content` 就会表现得像 `match_parent`；第三种是 `UNSPECIFIED` 未指定模式，常见于 `ScrollView` 或列表容器测量子 View 时。
 
 ---
 
@@ -269,13 +269,13 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> 面试里说的 JVM 内存模型，通常指运行时数据区的划分，可以按线程私有和线程共享分成 5 块。
->
-> 线程私有的有 3 块：程序计数器（记录字节码执行位置，不会 OOM）、Java 虚拟机栈（存方法栈帧和局部变量，递归太深会报 `StackOverflowError`）、本地方法栈（服务 native 方法）。
->
-> 线程共享的有 2 块：堆和方法区。堆是最大的一块，几乎所有对象实例和数组都在堆上分配，也是 GC 和 OOM 的主战场；方法区存类信息、常量和静态变量，JDK 8 以后用本地内存的元空间来实现。
->
-> 另外补充一点，如果从并发角度看，还有一个 JMM（Java 内存模型），它规定的是主内存和线程工作内存之间的读写规则，主要解决多线程的可见性、原子性和有序性问题。Android 的 ART 虚拟机虽然和 HotSpot 实现不同，但内存分块和垃圾回收的大体思路是相通的。
+面试里说的 JVM 内存模型，通常指运行时数据区的划分，可以按线程私有和线程共享分成 5 块。
+
+线程私有的有 3 块：程序计数器（记录字节码执行位置，不会 OOM）、Java 虚拟机栈（存方法栈帧和局部变量，递归太深会报 `StackOverflowError`）、本地方法栈（服务 native 方法）。
+
+线程共享的有 2 块：堆和方法区。堆是最大的一块，几乎所有对象实例和数组都在堆上分配，也是 GC 和 OOM 的主战场；方法区存类信息、常量和静态变量，JDK 8 以后用本地内存的元空间来实现。
+
+另外补充一点，如果从并发角度看，还有一个 JMM（Java 内存模型），它规定的是主内存和线程工作内存之间的读写规则，主要解决多线程的可见性、原子性和有序性问题。Android 的 ART 虚拟机虽然和 HotSpot 实现不同，但内存分块和垃圾回收的大体思路是相通的。
 
 ---
 
@@ -322,11 +322,11 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> 肯定不是只能判断单个条件，也没有用 `if-else` 硬编码。我们在实现上用的是**组合模式，把条件抽象成一棵逻辑树（类似 AST）**。
->
-> 节点分两种：一种是叶子节点，负责单个原子条件的判断，比如车速等于 0、挡位在 P 挡；另一种是逻辑组合节点，代表 `AND`、`OR`、`NOT`，下面可以嵌套任意数量的叶子节点或其他组合节点。云端或本地用 JSON 下发这棵树，端上解析后递归求值就能支持任意复杂的与或组合。
->
-> 性能上还做了两件事：一是**短路求值**，`AND` 遇到 `false`、`OR` 遇到 `true` 就提前结束；二是**信号缓存和按需触发**，平时把车控信号的最新值缓存在本地状态表里，只有关联信号发生变化时才触发对应规则树的重新评估，避免无效计算。
+肯定不是只能判断单个条件，也没有用 `if-else` 硬编码。我们在实现上用的是**组合模式，把条件抽象成一棵逻辑树（类似 AST）**。
+
+节点分两种：一种是叶子节点，负责单个原子条件的判断，比如车速等于 0、挡位在 P 挡；另一种是逻辑组合节点，代表 `AND`、`OR`、`NOT`，下面可以嵌套任意数量的叶子节点或其他组合节点。云端或本地用 JSON 下发这棵树，端上解析后递归求值就能支持任意复杂的与或组合。
+
+性能上还做了两件事：一是**短路求值**，`AND` 遇到 `false`、`OR` 遇到 `true` 就提前结束；二是**信号缓存和按需触发**，平时把车控信号的最新值缓存在本地状态表里，只有关联信号发生变化时才触发对应规则树的重新评估，避免无效计算。
 
 ---
 
@@ -365,9 +365,9 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> 我们场景引擎整体分四层：最底层的**感知层**负责把车控信号、时间、定位这些异构数据统一转成内部事件；往上是**规则评估层**，维护状态快照并解析条件树；中间有一层很关键的**冲突仲裁层**，当多个场景同时命中或操作同一个硬件资源时，按安全大于系统大于用户自定义的优先级做裁决；最上层是**动作执行层**，负责把动作按串行或并行发给底层原子服务，并处理超时和失败兜底。
->
-> 关于设计职责，整体四层框架是团队一起定下来的，不是我一个人从 0 到 1 独立设计的。我主要负责其中的条件树解析评估模块和冲突仲裁逻辑的设计与落地，期间针对信号抖动导致场景反复触发、多动作并行超时卡死这两个问题做过专门的重构（面试时按你实际负责的模块替换）。
+我们场景引擎整体分四层：最底层的**感知层**负责把车控信号、时间、定位这些异构数据统一转成内部事件；往上是**规则评估层**，维护状态快照并解析条件树；中间有一层很关键的**冲突仲裁层**，当多个场景同时命中或操作同一个硬件资源时，按安全大于系统大于用户自定义的优先级做裁决；最上层是**动作执行层**，负责把动作按串行或并行发给底层原子服务，并处理超时和失败兜底。
+
+关于设计职责，整体四层框架是团队一起定下来的，不是我一个人从 0 到 1 独立设计的。我主要负责其中的条件树解析评估模块和冲突仲裁逻辑的设计与落地，期间针对信号抖动导致场景反复触发、多动作并行超时卡死这两个问题做过专门的重构（面试时按你实际负责的模块替换）。
 
 ---
 
@@ -392,15 +392,15 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> 车机和手机开发区别挺大的，拿屏幕适配来说，核心差异有三个：
->
-> 第一是**比例跨度大**，手机大多是竖屏，比例接近；车机基本是横屏，从 16:9 到 21:9 甚至更宽的带鱼屏、联屏都有，单纯按宽度等比缩放很容易把高度撑爆。我们一般会结合 `ConstraintLayout` 做响应式分栏布局，或者按高度基准配合屏幕尺寸限定符来适配，同时避让常驻的 Dock 栏和空调栏。
->
-> 第二是**交互热区和字号**，开车时手伸得远而且会颠簸，按钮点击热区和字号都要比手机大一圈，没法直接照搬手机 UI。
->
-> 第三是**多屏场景**，车机常有主驾屏、副驾屏和仪表盘，需要处理多 `Display` 显示和跨屏交互。
->
-> 除了屏幕，车机在**交互方式**上多了方向盘按键焦点和语音控制，开车时还要做行车安全限制（比如行车禁视频）；底层还涉及车辆电源的 STR 休眠唤醒，以及通过 `CarPropertyManager` 读写整车硬件信号，对稳定性和崩溃率的要求也比普通手机 App 更严。
+车机和手机开发区别挺大的，拿屏幕适配来说，核心差异有三个：
+
+第一是**比例跨度大**，手机大多是竖屏，比例接近；车机基本是横屏，从 16:9 到 21:9 甚至更宽的带鱼屏、联屏都有，单纯按宽度等比缩放很容易把高度撑爆。我们一般会结合 `ConstraintLayout` 做响应式分栏布局，或者按高度基准配合屏幕尺寸限定符来适配，同时避让常驻的 Dock 栏和空调栏。
+
+第二是**交互热区和字号**，开车时手伸得远而且会颠簸，按钮点击热区和字号都要比手机大一圈，没法直接照搬手机 UI。
+
+第三是**多屏场景**，车机常有主驾屏、副驾屏和仪表盘，需要处理多 `Display` 显示和跨屏交互。
+
+除了屏幕，车机在**交互方式**上多了方向盘按键焦点和语音控制，开车时还要做行车安全限制（比如行车禁视频）；底层还涉及车辆电源的 STR 休眠唤醒，以及通过 `CarPropertyManager` 读写整车硬件信号，对稳定性和崩溃率的要求也比普通手机 App 更严。
 
 ---
 
@@ -426,12 +426,12 @@ AMS ──▶ 5. Binder 通知新进程创建 Application 和首页 Activity
 
 **面试回答模板**
 
-> 交易所项目最大的难点主要集中在**高频实时刷新**、**数据一致性**和**资金精度安全**三块。
->
-> 页面优化方面，我踩过坑也总结了几个比较有效的做法：
->
-> 第一是**数据节流和局部刷新**。WebSocket 行情推送频率很高，如果来一条就刷一次 UI，列表肯定卡。我们在数据层做了时间窗口节流（比如每 150ms~200ms 合并推送一次最新快照），配合 `RecyclerView` 的 `DiffUtil` 和 `payload` 只刷新变动的价格和数量，同时关闭默认的 item 变更动画，避免闪烁。
->
-> 第二是**把解析搬到子线程，控制 GC**。数据解压和反序列化全放在子线程，高频刷新区域尽量少创建临时对象，减少 GC 导致的掉帧。K 线这类复杂图表用自定义 View 配合 `Canvas` 绘制，并按屏幕可见区间做数据裁剪，只画当前视野里的蜡烛图。
->
-> 第三是**连接管理与防错经验**。页面切后台时及时取消当前行情订阅省流量省电；断网重连或切回前台时，先用 HTTP 拉一次全量快照校准盘口，再接增量推送，并用版本号防乱序。另外涉及资金、价格、手续费计算，一律用 `BigDecimal` 避免浮点精度丢失，下单接口必须做好防重复点击和幂等处理。
+交易所项目最大的难点主要集中在**高频实时刷新**、**数据一致性**和**资金精度安全**三块。
+
+页面优化方面，我踩过坑也总结了几个比较有效的做法：
+
+第一是**数据节流和局部刷新**。WebSocket 行情推送频率很高，如果来一条就刷一次 UI，列表肯定卡。我们在数据层做了时间窗口节流（比如每 150ms~200ms 合并推送一次最新快照），配合 `RecyclerView` 的 `DiffUtil` 和 `payload` 只刷新变动的价格和数量，同时关闭默认的 item 变更动画，避免闪烁。
+
+第二是**把解析搬到子线程，控制 GC**。数据解压和反序列化全放在子线程，高频刷新区域尽量少创建临时对象，减少 GC 导致的掉帧。K 线这类复杂图表用自定义 View 配合 `Canvas` 绘制，并按屏幕可见区间做数据裁剪，只画当前视野里的蜡烛图。
+
+第三是**连接管理与防错经验**。页面切后台时及时取消当前行情订阅省流量省电；断网重连或切回前台时，先用 HTTP 拉一次全量快照校准盘口，再接增量推送，并用版本号防乱序。另外涉及资金、价格、手续费计算，一律用 `BigDecimal` 避免浮点精度丢失，下单接口必须做好防重复点击和幂等处理。
