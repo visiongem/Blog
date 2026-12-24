@@ -4,10 +4,7 @@
 
 Project skills live in `.agents/skills/`. Keep one canonical copy of each skill and reference supporting files relative to its folder. The retired blog-voice skill no longer applies.
 
-Follow explicit user instructions and project rules. For prose-style disagreements among skills or inferred voice profiles:
-
-- **Technical explainers, guides, and general blog/WeChat articles:** `.agents/skills/stop-slop/SKILL.md` (with `references/zh-patterns.md` for Chinese prose) takes precedence.
-- **WeChat first-person narratives (自述文 / 人生百态短故事):** `.agents/skills/writing-wechat-narrative/SKILL.md` owns sentence length, paragraph length, punctuation, and first-person density, while preserving `stop-slop`'s anti-cliché and specificity principles.
+Follow explicit user instructions and project rules. For prose-style disagreements among skills or inferred voice profiles, `.agents/skills/stop-slop/SKILL.md` (with `references/zh-patterns.md` for Chinese prose) takes precedence across all blog articles, WeChat long articles (primarily technical explainers, plus indie-dev handbooks and occasional other topics), and WeChat image posts.
 
 Preserve technical correctness, necessary factual qualifications, code, URLs, quotes, and frontmatter during style edits. Use the project file by path when a user-installed skill has the same name; do not combine competing versions.
 
@@ -16,10 +13,11 @@ Preserve technical correctness, necessary factual qualifications, code, URLs, qu
 | Task | Read before doing the work |
 | --- | --- |
 | Draft or revise a series / WeChat collection article | Read the matching series brief in `research/series/<slug>.md` (or `wechat/<subdir>/AGENTS.md` for WeChat-only collections) first, then load the genre skills below |
-| Draft or substantively rewrite a technical/general article | [article-writing](../.agents/skills/article-writing/SKILL.md), then [stop-slop](../.agents/skills/stop-slop/SKILL.md) (and `references/zh-patterns.md` for Chinese) |
-| Draft or revise a WeChat first-person narrative (自述文 / 人生百态) | [writing-wechat-narrative](../.agents/skills/writing-wechat-narrative/SKILL.md), keeping `stop-slop` specificity principles |
+| Draft or prepare a WeChat image post (贴图 / 小绿书) | Read [wechat/image-posts/AGENTS.md](../wechat/image-posts/AGENTS.md) and the matching track's `AGENTS.md` first (defines topic scope, search/verification protocol, summary template, and image workflow), then apply [stop-slop](../.agents/skills/stop-slop/SKILL.md) (`references/zh-patterns.md`); use [headline-craft](../.agents/skills/headline-craft/SKILL.md) when crafting or refining titles |
+| Draft or substantively rewrite a technical, indie-dev, or general long article | [article-writing](../.agents/skills/article-writing/SKILL.md), then [stop-slop](../.agents/skills/stop-slop/SKILL.md) (and `references/zh-patterns.md` for Chinese); use [headline-craft](../.agents/skills/headline-craft/SKILL.md) for multi-angle title drafting |
+| Draft, diagnose, or optimize headlines (from article or rough notes) | [headline-craft](../.agents/skills/headline-craft/SKILL.md); enforce `≤ 20` chars and non-question preference for image posts, `≤ 20` chars default (`≤ 28` exception) for long articles |
 | Check article accuracy and beginner readability | [article-writing](../.agents/skills/article-writing/SKILL.md) for evidence checks and [stop-slop](../.agents/skills/stop-slop/SKILL.md) for language |
-| Polish wording or titles only | [stop-slop](../.agents/skills/stop-slop/SKILL.md) (`references/zh-patterns.md` for Chinese); preserve the title's factual promise |
+| Polish wording, score Chinese AI-tells, or polish titles only | [stop-slop](../.agents/skills/stop-slop/SKILL.md) (`references/zh-patterns.md` for Chinese, including optional 10-point AI-tell scoring) and [headline-craft](../.agents/skills/headline-craft/SKILL.md) for titles; preserve the title's factual promise |
 | Extract or update a writing voice | [brand-voice](../.agents/skills/brand-voice/SKILL.md); use real samples and retain genre differences |
 | Adapt an article for another platform | [content-engine](../.agents/skills/content-engine/SKILL.md) (or `scripts/export_wechat.py` for blog → WeChat), plus [stop-slop](../.agents/skills/stop-slop/SKILL.md) when rewriting prose |
 | Research a market or compare competitors | [market-research](../.agents/skills/market-research/SKILL.md) |
@@ -36,8 +34,6 @@ Codex and Gemini CLI document `.agents/skills/` as a project skill discovery loc
 - Gemini CLI: GEMINI.md imports AGENTS.md. Start in the repository root, then use `/skills list` and `/skills reload` to inspect or refresh discovery.
 - Claude: CLAUDE.md points to AGENTS.md; read relevant skill files by their routed paths. This entry does not assert native skill discovery from `.agents/skills/` in every Claude version.
 - Cursor: `.cursor/rules/skills.mdc` points to AGENTS.md and this table. It contains no separate skill implementation.
-
-`writing-wechat-narrative` is now canonical under `.agents/skills/writing-wechat-narrative/SKILL.md`. Any legacy uncommitted copy under `wechat/skills/` is superseded and can be removed by the owner.
 
 ## Verification
 

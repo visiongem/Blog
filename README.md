@@ -25,13 +25,16 @@
 | --- | --- |
 | `content/posts/` | 博客文章（含 YAML frontmatter，同时作为技术/科普类公众号的单源原稿） |
 | `content/topics.md` | 精选专题阅读路线（自动同步至 `/topics/` 与 `/series/`） |
-| `wechat/` | 公众号独立原稿（自述文、人生百态、节日文、贴图等），可包含子目录 |
+| `wechat/` | 公众号独立原稿（`wechat/indie-dev/` 独立开发手册、少量节日/杂谈）及 `wechat/image-posts/` 贴图规则（仅 `AGENTS.md` 入 Git，单篇贴图文稿与素材留本地已 `.gitignore`） |
 | `research/` | 可复用的调研笔记与配图 prompt |
 | `output/` | 本地临时导出与生成产物（已 `.gitignore`） |
 | `src/` | Astro 页面、布局、组件、样式与 Remark 插件（站点信息/项目/公众号配置集中在 `src/site.config.ts`） |
 | `astro.config.mjs` | Astro 构建配置（含 `/Blog` 子路径、Tailwind CSS v4、Expressive Code 与 Sitemap） |
 | `scripts/validate_blog.sh` | 博客一键校验（生产/草稿双构建 + 旧分类 RSS 保活 + 全站链接检查 + diff 检查） |
-| `scripts/export_wechat.py` | 博客文章一键转公众号（输出干净 Markdown + 主题预览 HTML） |
+| `scripts/lint_content.py` | 跨 Agent 规则、贴图/长文格式与中文去 AI 味确定性检查（`--rules` / 单篇校验） |
+| `scripts/export_wechat.py` | 博客文章一键转公众号（输出干净 Markdown + 主题预览 HTML，纯 Python 标准库） |
+| `scripts/publish_wechat_draft.py` | 长文推送至微信公众号草稿箱（`news` 草稿，不自动群发） |
+| `scripts/publish_wechat_image_post.py` | 贴图/小绿书推送至微信公众号草稿箱（`newspic` 草稿，不自动群发） |
 | `scripts/check_site.py` | 静态产物与 `/Blog/` 同站链接完整性检查 |
 | `scripts/preserve_feeds.py` | 将规范分类 RSS 同步复制到已退役的旧分类订阅地址 |
 | `.agents/skills/` | 跨工具共用的写作技能，按任务读取 |
@@ -41,9 +44,9 @@ AI 协作者请从 [AGENTS.md](AGENTS.md) 开始；写文章前按 [技能路由
 
 ---
 
-## 本地运行
+## 本地运行与换电脑接续
 
-环境要求：**Node.js 22+**、**Python 3.9+**。
+环境要求：**Node.js 22+**、**Python 3.9+**（`scripts/` 下脚本均为纯标准库，无需额外 `pip install`）。
 
 ```bash
 git clone https://github.com/visiongem/Blog.git
@@ -56,6 +59,11 @@ npm run dev
 # 包含草稿文章的本地开发预览
 INCLUDE_DRAFTS=true npm run dev
 ```
+
+换新电脑或切换 AI Agent（Codex / Claude Code / Gemini CLI / Cursor / Antigravity）后：
+1. **规则与技能自动到位**：`AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`.cursor/rules/`、`.agents/skills/`、`docs/` 与 `wechat/image-posts/` 下 9 份贴图规则均随仓库拉取生效；日常贴图文稿自动 `.gitignore` 仅留本地，删改不污染 Git。
+2. **如需推送公众号草稿箱**：在新电脑配置环境变量 `WECHAT_APP_ID` / `WECHAT_APP_SECRET`（或在 macOS 钥匙串添加服务名 `妮K妮K妮-公众号-AppSecret`），并在微信公众平台后台把新电脑出口 IP 加入 IP 白名单。
+3. **如需上传博客配图**：按 [docs/IMAGE_PUBLISHING.md](docs/IMAGE_PUBLISHING.md) 在本机拉取或授权访问 `visiongem/BlogImages`。
 
 常用构建命令：
 

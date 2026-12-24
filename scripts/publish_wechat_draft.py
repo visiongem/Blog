@@ -411,8 +411,24 @@ def load_image_bytes(src: str, repo_root: Path, slug: str) -> Tuple[bytes, str, 
             data = local_candidate.read_bytes()
         else:
             req = Request(src, headers={"User-Agent": "Mozilla/5.0"})
-            with DIRECT_OPENER.open(req, timeout=30) as resp:
-                data = resp.read()
+            try:
+                with DIRECT_OPENER.open(req, timeout=30) as resp:
+                    data = resp.read()
+            except (HTTPError, URLError, OSError):
+                gh_match = re.match(
+                    r"^https?://cdn\.jsdelivr\.net/gh/([^/]+/[^/@]+)@([^/]+)/(.+)$",
+                    src,
+                )
+                if gh_match:
+                    raw_url = (
+                        f"https://raw.githubusercontent.com/"
+                        f"{gh_match.group(1)}/{gh_match.group(2)}/{gh_match.group(3)}"
+                    )
+                    raw_req = Request(raw_url, headers={"User-Agent": "Mozilla/5.0"})
+                    with DIRECT_OPENER.open(raw_req, timeout=30) as resp:
+                        data = resp.read()
+                else:
+                    raise
     else:
         p = Path(src)
         if not p.is_absolute():

@@ -23,3 +23,10 @@
 /output/
 /.playwright-mcp/
 /wechat/scratch/
+
+# WeChat image-post drafts stay local; keep only track rules in Git
+/wechat/image-posts/*
+!/wechat/image-posts/AGENTS.md
+!/wechat/image-posts/*/
+/wechat/image-posts/*/*
+!/wechat/image-posts/*/AGENTS.md

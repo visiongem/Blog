@@ -14,17 +14,20 @@ trap cleanup EXIT
 
 export ASTRO_TELEMETRY_DISABLED=1
 
-echo "==> [1/3] Production build & checks"
+echo "==> [1/4] Production build & checks"
 ASTRO_OUT_DIR="$PROD_DIR" npm run build
 python3 scripts/preserve_feeds.py "$PROD_DIR"
 python3 scripts/check_site.py "$PROD_DIR"
 
-echo "==> [2/3] Draft build & checks"
+echo "==> [2/4] Draft build & checks"
 INCLUDE_DRAFTS=true ASTRO_OUT_DIR="$DRAFT_DIR" npm run build
 python3 scripts/preserve_feeds.py "$DRAFT_DIR"
 python3 scripts/check_site.py "$DRAFT_DIR"
 
-echo "==> [3/3] Git whitespace / conflict marker check"
+echo "==> [3/4] Rules, skills & portability lint"
+python3 scripts/lint_content.py --rules
+
+echo "==> [4/4] Git whitespace / conflict marker check"
 git diff --check
 
 echo "All blog validation checks passed."
